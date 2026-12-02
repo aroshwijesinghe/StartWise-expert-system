@@ -5,7 +5,6 @@ const historyPanel = document.querySelector("#history");
 const error = document.querySelector("#error");
 let answers = {};
 let revision = 0;
-let currentData;
 const sessionKey = "startwise-consultation-v3";
 const demos = {
   click: {brand:"unknown", fuel_system:"unknown", fuel_mark:"unknown", hazard:"no", starter:"electric",
@@ -42,7 +41,6 @@ function details(container, label) {
 }
 
 function render(data, focus) {
-  currentData = data;
   const progress = document.querySelector("#progress");
   progress.replaceChildren();
   data.progress.labels.forEach((label, index) => {
@@ -120,9 +118,11 @@ function render(data, focus) {
       add(card, "h3", item.label);
       add(card, "p", item.check);
       const why = details(card, "Why this result?");
+      why.open = true;
       const list = add(why, "ul");
       item.why.forEach(step => add(list, "li", step.why + " (" + step.id + ")"));
       const verify = details(card, "How to verify this possibility");
+      verify.open = true;
       item.verification.forEach(text => add(verify, "p", text));
       add(verify, "p", "After this check has been completed, record what happened:");
       const outcomes = add(verify, "div", undefined, "options");
@@ -150,12 +150,12 @@ function render(data, focus) {
         }
       });
     }
-    button(panel, "Download assessment", downloadReport);
   }
   historyPanel.replaceChildren();
   historyPanel.hidden = !data.history.length;
   if (data.history.length) {
     const history = details(historyPanel, "Review or edit your answers");
+    history.open = !data.question;
     const list = add(history, "ul", undefined, "history-list");
     data.history.forEach((step, index) => {
       const item = add(list, "li");
@@ -166,31 +166,6 @@ function render(data, focus) {
     });
   }
   if (focus) heading.focus();
-}
-
-function downloadReport() {
-  const data = currentData;
-  const lines = ["StartWise starting assessment", "", data.message,
-    "Diagnostic weights are provisional until reviewed by a mechanic; evidence bands are not probabilities.",
-    `Fuel system: ${data.profile.fuel}; basis: ${data.profile.basis}`];
-  if (data.variant) lines.push(data.variant.label, data.variant.verification, data.variant.reference.join(": "));
-  lines.push("", "OBSERVATIONS");
-  data.history.forEach(item => lines.push(`${item.prompt} ${item.label}`));
-  lines.push("", "POSSIBLE CAUSES — not confirmed diagnoses");
-  data.results.forEach(item => {
-    lines.push("", `${item.label} (${item.confidence} evidence)`, item.check, ...item.verification);
-    item.why.forEach(step => {
-      lines.push(`${step.id}: ${step.why}`);
-      if (step.source && data.sources[step.source]) lines.push(data.sources[step.source].join(": "));
-    });
-  });
-  if (data.outcome) lines.push("", "REPORTED CHECK OUTCOME", data.outcome.cause, data.outcome.message);
-  const url = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/plain;charset=utf-8"}));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "StartWise-assessment.txt";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 async function update(next, focus = true) {

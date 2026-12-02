@@ -47,7 +47,7 @@ This maps the eight features stated in this conversation and the existing README
 
 - Run `python -m unittest -v`, including catalogue, inference, HTTP and complete-flow regression tests.
 - Start `python app.py` and verify unknown-bike, EFI, carburettor and kick-start flows in the browser. Also check year matching, ambiguous fuel systems, rain/washing and electric-drive isolation.
-- Preserve review/edit, back navigation, retry, reset, assessment download and tab-local resume behaviour.
+- Preserve review/edit, back navigation, retry, reset, on-page assessment details and tab-local resume behaviour.
 - Check the configured GitHub remote before pushing. The agreed destination is `https://github.com/aroshwijesinghe/StartWise-expert-system`.
 - Report browser/environment verification blockers honestly; do not describe an API test as a browser test.
 
