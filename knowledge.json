@@ -1,0 +1,566 @@
+{
+  "sources": {
+    "honda_dio": [
+      "Honda Sri Lanka · Dio 110 specifications",
+      "https://honda.lk/honda-dio"
+    ],
+    "fz": [
+      "Yamaha Sri Lanka · FZ V2 specifications",
+      "https://yamaha.lk/fz-v2/"
+    ],
+    "fzs": [
+      "Yamaha Sri Lanka · FZ-S FI specifications",
+      "https://yamaha.lk/fz-s-fi/"
+    ],
+    "ray": [
+      "Yamaha Sri Lanka · Ray ZR 115 specifications",
+      "https://yamaha.lk/ray-zr-115/"
+    ],
+    "bajaj": [
+      "DPMC · Bajaj CT 100 ES listing",
+      "https://www.dpmco.com/en/product/motorcycle/ct-100-es.html"
+    ],
+    "honda_manual": [
+      "Honda owner’s manual · Engine will not start (general reference)",
+      "https://cdn.powersports.honda.com/documentum/MWOM/ml.remawmom.ak742323omen.pdf#page=82"
+    ]
+  },
+  "variants": [
+    [
+      "dio110",
+      "Honda",
+      "Dio 110 · Sri Lanka PGM-FI version",
+      "scooter",
+      "efi",
+      "both",
+      "honda_dio"
+    ],
+    [
+      "fzv2",
+      "Yamaha",
+      "FZ V2 · Sri Lanka listed version",
+      "motorcycle",
+      "efi",
+      "electric",
+      "fz"
+    ],
+    [
+      "fzsfi",
+      "Yamaha",
+      "FZ-S FI · Sri Lanka listed version",
+      "motorcycle",
+      "efi",
+      "electric",
+      "fzs"
+    ],
+    [
+      "ray115",
+      "Yamaha",
+      "Ray ZR 115 · Sri Lanka listed version",
+      "scooter",
+      "carb",
+      "both",
+      "ray"
+    ],
+    [
+      "ct100es",
+      "Bajaj",
+      "CT 100 ES · DPMC listing",
+      "motorcycle",
+      null,
+      null,
+      "bajaj"
+    ]
+  ],
+  "questions": {
+    "brand": [
+      "What is your motorcycle’s brand?",
+      "The brand narrows the catalogue of model variants.",
+      [
+        [
+          "Honda",
+          "Honda"
+        ],
+        [
+          "Yamaha",
+          "Yamaha"
+        ],
+        [
+          "Bajaj",
+          "Bajaj"
+        ],
+        [
+          "TVS",
+          "TVS"
+        ],
+        [
+          "Suzuki",
+          "Suzuki"
+        ],
+        [
+          "Hero",
+          "Hero"
+        ],
+        [
+          "other",
+          "Other"
+        ],
+        [
+          "unknown",
+          "I don’t know"
+        ]
+      ]
+    ],
+    "match": [
+      "Does this exact version match your motorcycle?",
+      "Different versions can have different starting equipment. You can use your owner’s manual or model markings.",
+      [
+        [
+          "yes",
+          "Yes, it matches"
+        ],
+        [
+          "no",
+          "No"
+        ],
+        [
+          "unknown",
+          "I’m not sure"
+        ]
+      ]
+    ],
+    "fuel_system": [
+      "Do you know how your bike supplies fuel to the engine?",
+      "EFI and carburettor systems can require different checks. Choose “I don’t know” if you’re unsure.",
+      [
+        [
+          "efi",
+          "Electronic fuel injection (EFI)"
+        ],
+        [
+          "carb",
+          "Carburettor"
+        ],
+        [
+          "electric",
+          "It’s a battery-electric bike"
+        ],
+        [
+          "unknown",
+          "I don’t know"
+        ]
+      ]
+    ],
+    "fuel_mark": [
+      "Does your bike or manual show “EFI”, “FI”, or “Fuel Injection”?",
+      "A clear label is a clue. An absent label leaves the fuel system undetermined.",
+      [
+        [
+          "yes",
+          "Yes, I see a label"
+        ],
+        [
+          "no",
+          "No label seen"
+        ],
+        [
+          "unknown",
+          "I can’t check"
+        ]
+      ]
+    ],
+    "starter": [
+      "How did you try to start it?",
+      "Equipped starting methods and the method used for this attempt are separate facts.",
+      [
+        [
+          "electric",
+          "Electric start button"
+        ],
+        [
+          "kick",
+          "Kick-start lever"
+        ],
+        [
+          "unknown",
+          "I don’t know"
+        ]
+      ]
+    ],
+    "hazard": [
+      "Did you notice a fuel leak, smoke, a burning smell, or unusual battery heat?",
+      "These signs take priority over routine troubleshooting.",
+      [
+        [
+          "yes",
+          "Yes"
+        ],
+        [
+          "no",
+          "No"
+        ],
+        [
+          "unknown",
+          "I’m not sure"
+        ]
+      ]
+    ],
+    "symptom": [
+      "What happened during your last starting attempt?",
+      "How the engine responded helps narrow the possible causes.",
+      [
+        [
+          "silent",
+          "Nothing happened"
+        ],
+        [
+          "click",
+          "It clicked without turning the engine"
+        ],
+        [
+          "crank",
+          "The engine turned but did not start"
+        ],
+        [
+          "stall",
+          "It started and then stopped"
+        ],
+        [
+          "unknown",
+          "I’m not sure"
+        ]
+      ]
+    ],
+    "lights": [
+      "What did the dashboard lights do during that attempt?",
+      "The light behaviour can help distinguish an electrical supply issue. Use what you already observed.",
+      [
+        [
+          "dim",
+          "They became noticeably dim"
+        ],
+        [
+          "normal",
+          "They stayed about the same"
+        ],
+        [
+          "off",
+          "They were already off"
+        ],
+        [
+          "unknown",
+          "I didn’t notice"
+        ]
+      ]
+    ],
+    "clicks": [
+      "What did the clicking sound like?",
+      "A single click and repeated clicking can lead to different checks.",
+      [
+        [
+          "rapid",
+          "Several quick clicks"
+        ],
+        [
+          "single",
+          "One click"
+        ],
+        [
+          "unknown",
+          "I’m not sure"
+        ]
+      ]
+    ],
+    "storage": [
+      "Had the bike been unused for several weeks?",
+      "A long time without use is useful context for checking battery condition.",
+      [
+        [
+          "yes",
+          "Yes"
+        ],
+        [
+          "no",
+          "No"
+        ],
+        [
+          "unknown",
+          "I don’t know"
+        ]
+      ]
+    ],
+    "fuel": [
+      "What did the fuel gauge or your last known fuel level indicate?",
+      "Fuel availability is relevant when the engine turns or briefly runs.",
+      [
+        [
+          "low",
+          "Empty or very low"
+        ],
+        [
+          "present",
+          "Fuel was indicated"
+        ],
+        [
+          "unknown",
+          "No reliable reading"
+        ]
+      ]
+    ],
+    "efi_lamp": [
+      "Did you notice an EFI or engine warning indicator staying on?",
+      "The indicator can help a mechanic decide what to inspect on a confirmed EFI bike.",
+      [
+        [
+          "yes",
+          "Yes"
+        ],
+        [
+          "no",
+          "No"
+        ],
+        [
+          "unknown",
+          "I didn’t notice"
+        ]
+      ]
+    ],
+    "cold": [
+      "Does it mainly happen when the engine is cold?",
+      "Cold-start behaviour is relevant for a bike with a confirmed carburettor.",
+      [
+        [
+          "yes",
+          "Mostly when cold"
+        ],
+        [
+          "no",
+          "Also when warm"
+        ],
+        [
+          "unknown",
+          "I’m not sure"
+        ]
+      ]
+    ]
+  },
+  "causes": {
+    "battery": [
+      "Low battery charge or weak battery",
+      "Ask a mechanic to test the battery and charging condition."
+    ],
+    "connection": [
+      "Battery connection issue",
+      "Ask a mechanic to inspect the battery connections."
+    ],
+    "circuit": [
+      "Starter circuit or starting interlock",
+      "Use your exact model’s starting checklist or ask a mechanic to inspect the starter circuit."
+    ],
+    "fuel_low": [
+      "Low fuel",
+      "Confirm the actual fuel level using the owner’s guidance for your model."
+    ],
+    "fuel_delivery": [
+      "Fuel delivery or engine management issue",
+      "Ask a mechanic to check fuel delivery and inspect any warning indicator."
+    ],
+    "cold_start": [
+      "Cold-start or mixture issue",
+      "Have a mechanic compare the cold and warm starting behaviour."
+    ],
+    "ignition": [
+      "Ignition or other engine issue",
+      "Ask a mechanic to distinguish ignition and fuel-related causes."
+    ]
+  },
+  "rules": [
+    [
+      "R01",
+      90,
+      {
+        "starter": "electric",
+        "symptom": [
+          "silent",
+          "click"
+        ]
+      },
+      "electrical_path",
+      null,
+      0,
+      "The electric starter attempt did not turn the engine.",
+      "honda_manual"
+    ],
+    [
+      "R02",
+      60,
+      {
+        "electrical_path": "yes"
+      },
+      "circuit",
+      "symptom",
+      1,
+      "A starter or interlock issue remains possible when the engine does not turn.",
+      "honda_manual"
+    ],
+    [
+      "R03",
+      60,
+      {
+        "electrical_path": "yes"
+      },
+      "connection",
+      "symptom",
+      1,
+      "Battery connections are a check on the no-turn path.",
+      "honda_manual"
+    ],
+    [
+      "R04",
+      60,
+      {
+        "electrical_path": "yes"
+      },
+      "battery",
+      "symptom",
+      1,
+      "Battery condition is a check on the no-turn path.",
+      "honda_manual"
+    ],
+    [
+      "R05",
+      50,
+      {
+        "electrical_path": "yes",
+        "lights": [
+          "dim",
+          "off"
+        ]
+      },
+      "battery",
+      "lights",
+      2,
+      "The display dimmed significantly or was already off.",
+      null
+    ],
+    [
+      "R06",
+      50,
+      {
+        "electrical_path": "yes",
+        "clicks": "rapid"
+      },
+      "battery",
+      "clicks",
+      2,
+      "Rapid clicking adds support for checking the electrical supply.",
+      null
+    ],
+    [
+      "R07",
+      45,
+      {
+        "electrical_path": "yes",
+        "storage": "yes"
+      },
+      "battery",
+      "storage",
+      1,
+      "The bike was unused for several weeks.",
+      null
+    ],
+    [
+      "R08",
+      45,
+      {
+        "electrical_path": "yes",
+        "clicks": "single"
+      },
+      "circuit",
+      "clicks",
+      1,
+      "A single click keeps the starter circuit under consideration.",
+      null
+    ],
+    [
+      "R09",
+      90,
+      {
+        "symptom": [
+          "crank",
+          "stall"
+        ]
+      },
+      "running_path",
+      null,
+      0,
+      "The engine turned over or briefly ran.",
+      "honda_manual"
+    ],
+    [
+      "R10",
+      60,
+      {
+        "running_path": "yes"
+      },
+      "fuel_delivery",
+      "symptom",
+      1,
+      "The engine turned or briefly ran, so fuel delivery remains a possible branch.",
+      "honda_manual"
+    ],
+    [
+      "R11",
+      60,
+      {
+        "running_path": "yes"
+      },
+      "ignition",
+      "symptom",
+      1,
+      "The reported symptom alone cannot distinguish fuel delivery and ignition.",
+      null
+    ],
+    [
+      "R12",
+      50,
+      {
+        "running_path": "yes",
+        "fuel": "low"
+      },
+      "fuel_low",
+      "fuel",
+      3,
+      "The rider reported an empty or very low fuel indication.",
+      "honda_manual"
+    ],
+    [
+      "R13",
+      50,
+      {
+        "running_path": "yes",
+        "fuel_system": "efi",
+        "efi_lamp": "yes"
+      },
+      "fuel_delivery",
+      "indicator",
+      2,
+      "An EFI warning indicator was reported on a confirmed EFI configuration.",
+      "honda_manual"
+    ],
+    [
+      "R14",
+      50,
+      {
+        "running_path": "yes",
+        "fuel_system": "carb",
+        "cold": "yes"
+      },
+      "cold_start",
+      "temperature",
+      2,
+      "The rider mainly notices the problem when the carburettor bike is cold.",
+      null
+    ]
+  ]
+}
