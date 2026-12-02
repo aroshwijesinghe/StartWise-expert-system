@@ -8,7 +8,7 @@ from advisor import consult
 
 PUBLIC = Path(__file__).with_name("public")
 ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
-          "/style.css": ("style.css", "text/css"),
+          "/style.css": ("style.css", "text/css"), "/bg.jpg": ("bg.jpg", "image/jpeg"),
           "/catalogue-source.txt": ("../data/bike_details.txt", "text/plain")}
 
 

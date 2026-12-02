@@ -4,39 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StartWise | Motorcycle starting advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
-<body>
+<body data-stage="loading">
+  <div class="sky" aria-hidden="true"></div>
   <div class="shell">
     <header class="top">
-      <a class="brand" href="/" aria-label="StartWise home"><span class="mark" aria-hidden="true">⏻</span> StartWise</a>
+      <a class="brand" href="/" aria-label="StartWise home">
+        <span class="mark" aria-hidden="true">⏻</span>
+        <span class="brand-copy">
+          <strong>StartWise</strong>
+          <span>Motorcycle starting advisor</span>
+        </span>
+      </a>
       <button class="quiet" id="reset" type="button">Start over</button>
     </header>
-    <main class="layout">
-      <aside class="intro">
-        <div class="orb" aria-hidden="true"><span>⏻</span></div>
-        <p class="eyebrow">Motorcycle starting advisor</p>
-        <h1>Bike won’t start?</h1>
-        <p>Identify a starting problem through symptoms and diagnostic checks. Get ranked possibilities, the reasons behind them, and a plan to verify the cause.</p>
-        <p>Select one answer to continue. You can choose “I don’t know” at every stage.</p>
-        <details class="glass demo">
-          <summary>Try a demo</summary>
-          <p>Synthetic examples for exploring the rules. Start over to check your own bike.</p>
-          <button class="quiet" data-demo="click">Unknown bike · rapid clicking</button>
-          <button class="quiet" data-demo="efi">Yamaha FZ V2 · engine turns</button>
-          <button class="quiet" data-demo="carb">Yamaha Ray ZR 113 · starts then stops</button>
-          <button class="quiet" data-demo="kick">Unknown bike · stuck kick-start lever</button>
-        </details>
-      </aside>
-      <div class="workspace">
+
+    <section class="intro" id="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">Guided starting diagnosis</p>
+      <h1 id="intro-title">Bike won’t start?</h1>
+      <p class="lede">Work through symptoms and checks. Get ranked possibilities, the reasons behind them, and a plan to verify the cause.</p>
+      <ul class="intro-points">
+        <li>Select one answer to continue</li>
+        <li>“I don’t know” is always allowed</li>
+        <li>Change any earlier answer to revise the path</li>
+      </ul>
+    </section>
+
+    <main class="workspace" id="workspace">
+      <div class="stage-bar">
         <ol id="progress" class="progress" aria-label="Consultation stages"></ol>
         <p id="step-status" role="status"></p>
+      </div>
+      <div class="stage-grid">
         <div class="glass panel" id="panel" aria-busy="true">Loading consultation…</div>
-        <noscript>Enable JavaScript to use the selectable consultation. Run python app.py and open http://127.0.0.1:8000.</noscript>
-        <p class="error" id="error" role="alert"></p>
         <section class="glass history" id="history" aria-label="Your answers" hidden></section>
       </div>
+      <p class="error" id="error" role="alert"></p>
+      <noscript>Enable JavaScript to use the selectable consultation. Run python app.py and open http://127.0.0.1:8000.</noscript>
     </main>
   </div>
 </body>

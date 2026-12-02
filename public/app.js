@@ -5,20 +5,7 @@ const historyPanel = document.querySelector("#history");
 const error = document.querySelector("#error");
 let answers = {};
 let revision = 0;
-const sessionKey = "startwise-consultation-v3";
-const demos = {
-  click: {brand:"unknown", fuel_system:"unknown", fuel_mark:"unknown", hazard:"no", starter:"electric",
-    symptom:"click", clicks:"rapid", lights:"unknown", storage:"yes"},
-  efi: {brand:"Yamaha", model:"yamaha-fz-v2", year:"2017", match:"yes", hazard:"no", starter:"electric",
-    symptom:"crank", fuel:"present", efi_lamp:"yes"},
-  carb: {brand:"Yamaha", model:"yamaha-ray-zr-113", year:"2018", match:"yes", hazard:"no", starter:"electric",
-    symptom:"stall", fuel:"present", cold:"yes", fuel_valve:"on", choke:"not_used"},
-  kick: {brand:"unknown", fuel_system:"carb", hazard:"no", starter:"kick", symptom:"silent", kick_feel:"stuck"}
-};
-for (const demo of Object.values(demos)) {
-  Object.assign(demo, {kill_switch:"run", start_sequence:"ready", terminals:"unknown", battery_test:"unknown", wet_exposure:"no"});
-}
-
+const sessionKey = "startwise-consultation-v6";
 function add(container, tag, text, className) {
   const element = document.createElement(tag);
   if (text !== undefined) element.textContent = text;
@@ -40,7 +27,176 @@ function details(container, label) {
   return disclosure;
 }
 
+function formatFacts(evidence) {
+  return Object.entries(evidence || {}).map(([key, value]) => key + " = " + value).join(", ");
+}
+
+function fillResult(pane, item) {
+  pane.replaceChildren();
+  const card = add(pane, "article", undefined, "result");
+  card.setAttribute("data-enter", "");
+  const rank = item.rank || 1;
+  const leading = item.leading ?? rank === 1;
+  const likelihood = item.likelihood != null ? item.likelihood : null;
+  const share = likelihood != null ? ` · ${likelihood}%` : "";
+  add(card, "span",
+    `#${rank} ${leading ? "Leading assumption" : "Alternative assumption"}${share}`,
+    "badge");
+  add(card, "h3", item.label);
+  if (likelihood != null) {
+    const chance = add(card, "p", undefined, "likelihood");
+    add(chance, "strong", likelihood + "%");
+    chance.append(document.createTextNode(
+      " relative likelihood among the ranked assumptions (advisory share of evidence, not a calibrated probability)."));
+    const meter = add(card, "div", undefined, "likelihood-meter");
+    meter.setAttribute("role", "img");
+    meter.setAttribute("aria-label", likelihood + " percent relative likelihood");
+    const fill = add(meter, "span");
+    fill.style.width = Math.max(6, Math.min(100, likelihood)) + "%";
+  }
+  add(card, "p", item.check);
+  if (item.support && Object.keys(item.support).length) {
+    const total = Object.values(item.support).reduce((sum, weight) => sum + weight, 0) || 1;
+    const groups = add(card, "p", "Evidence share: ", "support");
+    Object.entries(item.support).forEach(([group, weight], index) => {
+      if (index) groups.append(document.createTextNode(" · "));
+      groups.append(document.createTextNode(`${group} ${Math.round(100 * weight / total)}%`));
+    });
+  }
+  const why = details(card, "Why this assumption?");
+  const list = add(why, "ul");
+  (item.why || []).forEach(step => {
+    const facts = step.evidence ? formatFacts(step.evidence) : "";
+    add(list, "li", step.why + " (" + step.id + ")" + (facts ? " · matched: " + facts : ""));
+  });
+  const verify = details(card, "How to verify");
+  (item.verification || []).forEach(text => add(verify, "p", text));
+}
+
+function renderAssessment(panel, data) {
+  const layout = add(panel, "div", undefined, "assessment-layout");
+  const copy = add(layout, "div", undefined, "assessment-copy");
+  add(copy, "p", data.message);
+  if (data.results.length) {
+    add(copy, "p", data.certainty_policy ||
+      "Each percentage is that cause’s share of the total evidence weight among the ranked assumptions. Advisory relative likelihood, not a calibrated probability.",
+      "certainty-key");
+  }
+  if (data.coverage) {
+    add(copy, "p", data.coverage[0] + " of " + data.coverage[1] + " follow-up observations available.", "support");
+  }
+
+  if (data.results.length) {
+    const board = add(layout, "div", undefined, "assessment-board");
+    const tabs = add(board, "div", undefined, "result-tabs");
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "Ranked assumptions");
+    const pane = add(board, "div", undefined, "result-pane");
+    pane.setAttribute("role", "tabpanel");
+    const tabButtons = [];
+    data.results.forEach((item, index) => {
+      const rank = item.rank || index + 1;
+      const leading = item.leading ?? rank === 1;
+      const tab = add(tabs, "button", undefined, "rank-tab");
+      tab.type = "button";
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-selected", String(index === 0));
+      const meta = add(tab, "span", undefined, "rank-meta");
+      add(meta, "span", `#${rank} · ${leading ? "Leading" : "Alternative"}`, "rank-label");
+      add(meta, "span", item.label, "rank-title");
+      if (item.likelihood != null) add(tab, "span", item.likelihood + "%", "rank-pct");
+      tab.addEventListener("click", () => {
+        tabButtons.forEach((control, i) => control.setAttribute("aria-selected", String(i === index)));
+        fillResult(pane, item);
+      });
+      tabButtons.push(tab);
+    });
+    fillResult(pane, data.results[0]);
+  }
+
+  if (data.unknowns?.length) {
+    const unknown = details(layout, "Incomplete information (" + data.unknowns.length + ")");
+    unknown.className = "engine-trace";
+    add(unknown, "p", "Missing answers stay unknown. The engine does not invent equipment or symptoms.");
+    const list = add(unknown, "ul");
+    data.unknowns.forEach(prompt => add(list, "li", prompt));
+  }
+
+  if (data.trace?.length) {
+    const trace = details(layout, "How the engine reasoned");
+    trace.className = "engine-trace";
+    add(trace, "p", "Highest-priority matching rule fires first. Heuristic rules use provisional weights.");
+    const list = add(trace, "ol", undefined, "trace");
+    data.trace.forEach(step => {
+      const facts = formatFacts(step.evidence);
+      const heuristic = step.heuristic ? " · heuristic" : "";
+      const line = add(list, "li", step.id + " · priority " + step.priority + heuristic + " · " + facts +
+        " → " + step.conclusion + (step.alternatives?.length ? " · Also on agenda " + step.alternatives.join(", ") : ""));
+      if (step.source && data.sources?.[step.source]) {
+        add(line, "br");
+        const [label, url] = data.sources[step.source];
+        add(line, "a", label).href = url;
+      }
+    });
+  }
+
+  const actions = add(layout, "div", undefined, "actions");
+  button(actions, "Start over", () => {
+    try { sessionStorage.removeItem(sessionKey); } catch {}
+    update({});
+  });
+}
+
+function picklist(container, question) {
+  const wrap = add(container, "div", undefined, "picklist");
+  const title = add(wrap, "label", question.id === "year" ? "Manufacturing year" : "Model / version");
+  title.htmlFor = "pick-search";
+  const search = add(wrap, "input");
+  search.type = "search";
+  search.id = "pick-search";
+  search.className = "pick-search";
+  search.placeholder = "Type to filter models…";
+  search.autocomplete = "off";
+  const scroll = add(wrap, "div", undefined, "pick-scroll");
+  scroll.setAttribute("role", "listbox");
+  scroll.setAttribute("aria-label", title.textContent);
+  const empty = add(wrap, "p", "No matches. Try another word, or choose I don’t know.", "pick-empty");
+  empty.hidden = true;
+  const meta = add(wrap, "p", "", "pick-count");
+
+  function paint(filter = "") {
+    const needle = filter.trim().toLowerCase();
+    scroll.replaceChildren();
+    let shown = 0;
+    question.options.forEach(([value, label]) => {
+      if (needle && !label.toLowerCase().includes(needle)) return;
+      shown += 1;
+      const option = button(scroll, label, () => update({...answers, [question.id]: value}), "pick-item");
+      option.setAttribute("role", "option");
+      const arrow = add(option, "span", "›");
+      arrow.setAttribute("aria-hidden", "true");
+    });
+    empty.hidden = shown > 0;
+    meta.textContent = shown + " of " + question.options.length + " options";
+  }
+
+  paint();
+  search.addEventListener("input", () => paint(search.value));
+  if (!question.options.some(([value]) => value === "unknown")) {
+    button(wrap, "I don’t know", () => update({...answers, [question.id]: "unknown"}));
+  }
+  return search;
+}
+
+function setStage(data) {
+  const stage = !data.question ? "assessment"
+    : data.history.length ? "consulting"
+    : "start";
+  document.body.dataset.stage = stage;
+}
+
 function render(data, focus) {
+  setStage(data);
   const progress = document.querySelector("#progress");
   progress.replaceChildren();
   data.progress.labels.forEach((label, index) => {
@@ -50,8 +206,9 @@ function render(data, focus) {
   });
   document.querySelector("#step-status").textContent = data.question
     ? `${data.history.length} answers recorded · Select an answer to continue`
-    : "Assessment complete · Review the evidence and verification checks";
+    : "Assessment complete · Compare ranked possibilities in the board below";
   panel.replaceChildren();
+  panel.setAttribute("data-enter", "");
   const heading = add(panel, "h2", data.question?.prompt ?? "Your starting assessment");
   heading.tabIndex = -1;
   if (data.variant) {
@@ -66,31 +223,15 @@ function render(data, focus) {
     const link = add(card, "a", reference[0]);
     link.href = reference[1];
   }
-  if (data.progress.stage > 0) {
+  if (data.progress.stage > 0 && data.profile) {
     const fuel = {efi:"EFI", carb:"Carburettor", electric:"Battery electric", unknown:"Unknown"}[data.profile.fuel];
     const basis = {catalogue:"matched catalogue entry; model-year applicability is provisional", rider:"rider reported", observed_label:"observed FI / EFI label", unknown:"not established"}[data.profile.basis];
-    add(panel, "p", `Fuel system: ${fuel} · ${basis}`, "profile");
+    if (fuel) add(panel, "p", `Fuel system: ${fuel} · ${basis}`, "profile");
   }
   if (data.question) {
-    add(panel, "p", data.question.reason);
     const options = add(panel, "div", undefined, "options");
     if (data.question.options.length > 12) {
-      const label = add(options, "label", data.question.id === "year" ? "Manufacturing year" : "Model / version");
-      label.htmlFor = "answer-select";
-      const select = add(options, "select");
-      select.id = "answer-select";
-      const placeholder = add(select, "option", "Choose an answer…");
-      placeholder.value = "";
-      placeholder.disabled = true;
-      placeholder.selected = true;
-      data.question.options.forEach(([value, label]) => { add(select, "option", label).value = value; });
-      const next = button(options, "Continue", () => {
-        if (select.value) update({...answers, [data.question.id]:select.value});
-      });
-      next.disabled = true;
-      select.addEventListener("change", () => { next.disabled = !select.value; });
-      next.dataset.requiresSelection = "true";
-      button(options, "I don’t know", () => update({...answers, [data.question.id]:"unknown"}));
+      picklist(options, data.question);
     } else for (const [value, label] of data.question.options) {
       const option = button(options, label, () => update({...answers, [data.question.id]:value}), "option");
       const arrow = add(option, "span", "›");
@@ -100,62 +241,13 @@ function render(data, focus) {
     if (data.history.length) button(panel, "Back to previous question", () =>
       update(Object.fromEntries(data.history.slice(0, -1).map(({id}) => [id, answers[id]]))));
   } else {
-    add(panel, "p", data.message);
-    if (data.results.length) add(panel, "p", "These are possible causes, not a confirmed fault. Limited, Moderate and Strong are advisory evidence bands, not probabilities. All diagnostic weights are provisional until reviewed by a mechanic.");
-    if (data.outcome) {
-      const outcome = add(panel, "div", undefined, "reference");
-      add(outcome, "h3", "Your reported check outcome");
-      add(outcome, "p", data.results.find(item => item.id === data.outcome.cause).label);
-      add(outcome, "p", data.outcome.message);
-    }
-    if (data.coverage) {
-      add(panel, "p", data.coverage[0] + " of " + data.coverage[1] + " follow-up observations available.");
-    }
-    data.results.forEach((item, index) => {
-      const card = add(panel, "article", undefined, "result");
-      add(card, "span", (index === 0 && data.results[1]?.points !== item.points ? "Leading possibility · " : "") +
-        item.confidence + " evidence", "badge");
-      add(card, "h3", item.label);
-      add(card, "p", item.check);
-      const why = details(card, "Why this result?");
-      why.open = true;
-      const list = add(why, "ul");
-      item.why.forEach(step => add(list, "li", step.why + " (" + step.id + ")"));
-      const verify = details(card, "How to verify this possibility");
-      verify.open = true;
-      item.verification.forEach(text => add(verify, "p", text));
-      add(verify, "p", "After this check has been completed, record what happened:");
-      const outcomes = add(verify, "div", undefined, "options");
-      for (const [value, label] of [["resolved", "Normal starting returned"], ["persists", "The problem remains"], ["unknown", "Not checked / I don’t know"]]) {
-        button(outcomes, label, () => update({...answers, checked_cause:item.id, check_outcome:value}));
-      }
-    });
-    if (data.unknowns.length) {
-      const unknown = details(panel, "Information still unknown");
-      const list = add(unknown, "ul");
-      data.unknowns.forEach(prompt => add(list, "li", prompt));
-    }
-    if (data.trace.length) {
-      const trace = details(panel, "View the rule trace");
-      add(trace, "p", "Evidence bands use provisional rule weights. Higher-priority rules run first. Each evidence group contributes its strongest weight per cause.");
-      const list = add(trace, "ol", undefined, "trace");
-      data.trace.forEach(step => {
-        const facts = Object.entries(step.evidence).map(([key, value]) => key + " = " + value).join(", ");
-        const line = add(list, "li", step.id + " · priority " + step.priority + " · " + facts +
-          " → " + step.conclusion + (step.alternatives.length ? " · Also on agenda " + step.alternatives.join(", ") : ""));
-        if (step.source && data.sources[step.source]) {
-          add(line, "br");
-          const [label, url] = data.sources[step.source];
-          add(line, "a", label).href = url;
-        }
-      });
-    }
+    renderAssessment(panel, data);
   }
   historyPanel.replaceChildren();
   historyPanel.hidden = !data.history.length;
   if (data.history.length) {
     const history = details(historyPanel, "Review or edit your answers");
-    history.open = !data.question;
+    history.open = data.history.length <= 4;
     const list = add(history, "ul", undefined, "history-list");
     data.history.forEach((step, index) => {
       const item = add(list, "li");
@@ -193,16 +285,12 @@ async function update(next, focus = true) {
   } finally {
     if (request === revision) {
       panel.setAttribute("aria-busy", "false");
-      panel.querySelectorAll("button").forEach(control => {
-        control.disabled = control.dataset.requiresSelection === "true" && !document.querySelector("#answer-select")?.value;
-      });
+      panel.querySelectorAll("button").forEach(control => { control.disabled = false; });
     }
   }
 }
 
 document.querySelector("#reset").addEventListener("click", () => update({}));
-document.querySelectorAll("[data-demo]").forEach(control =>
-  control.addEventListener("click", () => update(demos[control.dataset.demo])));
 let saved = {};
 try {
   const value = JSON.parse(sessionStorage.getItem(sessionKey) || "{}");
