@@ -45,5 +45,13 @@ a{color:#154f9d}
 .trace li{margin:8px 0}
 .error{color:#8c2332;margin-top:8px}
 .actions{flex-wrap:wrap}
+.progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0 0 12px;font-size:.8rem}
+.progress li{border-bottom:3px solid var(--border);padding-bottom:8px;color:var(--muted);overflow-wrap:anywhere}
+.progress [aria-current=step]{border-color:var(--blue);color:var(--blue);font-weight:750}
+.progress .complete{border-color:#6b9bc7}
+#step-status{font-size:.86rem}
+.result details{margin-top:12px}
+.result details p{margin-top:10px}
+summary{min-height:44px;padding:8px 0}
 @media(max-width:740px){.layout{grid-template-columns:1fr}.intro{padding-top:0}.orb{display:none}.demo{margin-top:14px}.top{margin-bottom:28px}}
 @media(prefers-reduced-motion:no-preference){.quiet,.option{transition:background-color .16s,border-color .16s}}

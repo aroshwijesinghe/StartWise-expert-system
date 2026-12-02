@@ -23,6 +23,10 @@
     "honda_manual": [
       "Honda owner’s manual · Engine will not start (general reference)",
       "https://cdn.powersports.honda.com/documentum/MWOM/ml.remawmom.ak742323omen.pdf#page=82"
+    ],
+    "honda_checks": [
+      "Honda Global ? Starting checks (general guidance; follow your exact model manual)",
+      "https://global.honda/en/motorcycle-aftersales/plusone/202406.html"
     ]
   },
   "variants": [
@@ -222,6 +226,10 @@
           "The engine turned but did not start"
         ],
         [
+          "slow",
+          "The engine turned unusually slowly"
+        ],
+        [
           "stall",
           "It started and then stopped"
         ],
@@ -308,8 +316,8 @@
       ]
     ],
     "efi_lamp": [
-      "Did you notice an EFI or engine warning indicator staying on?",
-      "The indicator can help a mechanic decide what to inspect on a confirmed EFI bike.",
+      "Was an EFI warning reported as abnormal for your model?",
+      "Use your manual?s indicator behaviour. A normal ignition-on lamp check by itself is not evidence of a fault.",
       [
         [
           "yes",
@@ -364,6 +372,122 @@
           "I did not notice"
         ]
       ]
+    ],
+    "kill_switch": [
+      "Was the engine stop switch set to RUN?",
+      "Use the position you observed. Some models have no separate engine stop switch.",
+      [
+        [
+          "run",
+          "RUN"
+        ],
+        [
+          "stop",
+          "STOP / OFF"
+        ],
+        [
+          "absent",
+          "No separate switch on my bike"
+        ],
+        [
+          "unknown",
+          "I don?t know / cannot check"
+        ]
+      ]
+    ],
+    "start_sequence": [
+      "Were the starting conditions in your model?s manual satisfied?",
+      "Depending on the model, this may include neutral, side stand position, or holding the brake or clutch. Never bypass a safety switch.",
+      [
+        [
+          "ready",
+          "Yes, I followed the model?s starting checklist"
+        ],
+        [
+          "not_ready",
+          "No, at least one condition was not satisfied"
+        ],
+        [
+          "unknown",
+          "I don?t know / cannot check"
+        ]
+      ]
+    ],
+    "terminals": [
+      "Have loose or corroded battery connections been observed?",
+      "Use an existing observation or inspection report; do not dismantle the bike to answer.",
+      [
+        [
+          "problem",
+          "Yes, loose or corroded connections were observed"
+        ],
+        [
+          "clear",
+          "They were inspected and no issue was found"
+        ],
+        [
+          "unknown",
+          "I don?t know / cannot check"
+        ]
+      ]
+    ],
+    "battery_test": [
+      "Do you have a recent battery test result for this problem?",
+      "Dashboard lights alone do not prove that a battery can supply starting current. Only report an actual test result.",
+      [
+        [
+          "failed",
+          "A technician reported low charge or a failed battery test"
+        ],
+        [
+          "passed",
+          "A technician reported that the battery passed"
+        ],
+        [
+          "unknown",
+          "I don?t know / cannot check"
+        ]
+      ]
+    ],
+    "fuel_valve": [
+      "If your bike has a manual fuel valve, what position was it in?",
+      "A closed manual fuel valve can interrupt fuel flow on an equipped carburettor bike.",
+      [
+        [
+          "off",
+          "OFF / closed"
+        ],
+        [
+          "on",
+          "ON or RESERVE"
+        ],
+        [
+          "absent",
+          "No manual fuel valve fitted"
+        ],
+        [
+          "unknown",
+          "I don?t know / cannot check"
+        ]
+      ]
+    ],
+    "choke": [
+      "Was the cold-start control used as described in your manual?",
+      "Only answer for your bike?s fitted choke or enrichment control.",
+      [
+        [
+          "correct",
+          "Yes, or my bike has an automatic control"
+        ],
+        [
+          "not_used",
+          "No, the manual control was not used"
+        ],
+        [
+          "unknown",
+          "I don?t know / cannot check"
+        ]
+      ]
     ]
   },
   "causes": {
@@ -398,6 +522,14 @@
     "kick_mechanism": [
       "Kick-start mechanism or engine turning issue",
       "Ask a mechanic to inspect the kick-start mechanism and how the engine turns."
+    ],
+    "controls": [
+      "Starting controls or safety interlock not ready",
+      "Follow the starting sequence in your exact model?s manual. Do not bypass an interlock."
+    ],
+    "fuel_valve": [
+      "Manual fuel valve closed",
+      "Check the fuel valve position against the owner?s manual if your bike has one."
     ]
   },
   "rules": [
@@ -681,6 +813,154 @@
       1,
       "The dashboard light behaviour warrants checking electrical supply. The starting method is still uncertain.",
       null
+    ],
+    [
+      "R21",
+      90,
+      {
+        "starter": "electric",
+        "symptom": "slow"
+      },
+      "electrical_path",
+      null,
+      0,
+      "Slow electric cranking warrants electrical supply checks.",
+      "honda_checks"
+    ],
+    [
+      "R22",
+      50,
+      {
+        "kill_switch": "stop"
+      },
+      "controls",
+      "controls",
+      4,
+      "The engine stop switch was reported in STOP / OFF.",
+      "honda_checks"
+    ],
+    [
+      "R23",
+      50,
+      {
+        "start_sequence": "not_ready"
+      },
+      "controls",
+      "sequence",
+      3,
+      "The model?s starting conditions were not satisfied.",
+      "honda_checks"
+    ],
+    [
+      "R24",
+      50,
+      {
+        "electrical_path": "yes",
+        "terminals": "problem"
+      },
+      "connection",
+      "inspection",
+      4,
+      "Loose or corroded battery connections were reported.",
+      "honda_checks"
+    ],
+    [
+      "R25",
+      50,
+      {
+        "electrical_path": "yes",
+        "battery_test": "failed"
+      },
+      "battery",
+      "test",
+      4,
+      "A technician?s battery test reported a problem.",
+      "honda_checks"
+    ],
+    [
+      "R26",
+      50,
+      {
+        "electrical_path": "yes",
+        "lights": "normal",
+        "battery_test": "passed"
+      },
+      "circuit",
+      "test",
+      2,
+      "With normal lights and a passed battery test, the starter circuit needs further inspection.",
+      null
+    ],
+    [
+      "R27",
+      50,
+      {
+        "running_path": "yes",
+        "fuel_system": "carb",
+        "fuel_valve": "off"
+      },
+      "fuel_valve",
+      "valve",
+      4,
+      "The manual fuel valve was reported closed.",
+      "honda_checks"
+    ],
+    [
+      "R28",
+      50,
+      {
+        "running_path": "yes",
+        "fuel_system": "carb",
+        "cold": "yes",
+        "choke": "not_used"
+      },
+      "cold_start",
+      "control",
+      2,
+      "The manual cold-start control was not used for a cold start.",
+      "honda_checks"
     ]
-  ]
+  ],
+  "checks": {
+    "battery": [
+      "Have the battery tested under starting load and have the charging system inspected.",
+      "A low-charge result supports an electrical supply problem; it does not by itself prove the battery needs replacing."
+    ],
+    "connection": [
+      "Have a technician inspect battery terminals, ground connections, and cable condition.",
+      "A confirmed connection fault supports this possibility. Normal-looking connections alone do not rule it out."
+    ],
+    "circuit": [
+      "After the model?s starting checklist and battery checks, have the starter circuit, fuse, relay and switches inspected.",
+      "A component test is needed to distinguish these faults; do not bridge terminals or bypass safety switches."
+    ],
+    "controls": [
+      "Compare the observed switch and starting conditions with your exact model?s manual.",
+      "If correcting a missed condition restores normal starting, record that outcome. A persistent problem needs further checks."
+    ],
+    "fuel_low": [
+      "Confirm the actual fuel level using your model?s manual before concluding that fuel is available.",
+      "A fuel gauge reading is an observation, not a fuel-system test."
+    ],
+    "fuel_delivery": [
+      "Have a technician check fuel delivery and any abnormal EFI warning using the model?s service procedure.",
+      "A warning indicator helps direct inspection but does not identify a failed part by itself."
+    ],
+    "cold_start": [
+      "Compare the fitted cold-start control procedure with the manual and describe cold versus warm behaviour to a technician.",
+      "Repeated cold-start trouble needs a mixture and fuel-system inspection."
+    ],
+    "ignition": [
+      "Have a technician distinguish ignition, fuel delivery and engine mechanical causes.",
+      "The observations do not establish spark or compression. Do not perform an exposed-spark test near fuel."
+    ],
+    "kick_mechanism": [
+      "Stop forcing a stuck lever and have the kick-start mechanism and engine rotation inspected.",
+      "Lever feel alone cannot identify an internal fault."
+    ],
+    "fuel_valve": [
+      "Compare the fitted manual fuel valve position with the model?s manual.",
+      "Record whether normal starting returns after the correct procedure; persistent trouble needs further fuel checks."
+    ]
+  }
 }

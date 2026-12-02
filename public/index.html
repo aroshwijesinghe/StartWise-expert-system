@@ -18,7 +18,8 @@
         <div class="orb" aria-hidden="true"><span>⏻</span></div>
         <p class="eyebrow">Motorcycle starting advisor</p>
         <h1>Bike won’t start?</h1>
-        <p>Answer a few questions about your bike and what happened. StartWise will suggest what to check first.</p>
+        <p>Identify a starting problem through symptoms and diagnostic checks. Get ranked possibilities, the reasons behind them, and a plan to verify the cause.</p>
+        <p>Select one answer to continue. You can choose “I don’t know” at every stage.</p>
         <details class="glass demo">
           <summary>Try a demo</summary>
           <button class="quiet" data-demo="click">Unknown bike · rapid clicking</button>
@@ -27,7 +28,10 @@
         </details>
       </aside>
       <div class="workspace">
+        <ol id="progress" class="progress" aria-label="Consultation stages"></ol>
+        <p id="step-status" role="status"></p>
         <div class="glass panel" id="panel" aria-busy="true">Loading consultation…</div>
+        <noscript>Enable JavaScript to use the selectable consultation. Run python app.py and open http://127.0.0.1:8000.</noscript>
         <p class="error" id="error" role="alert"></p>
         <section class="glass history" id="history" aria-label="Your answers" hidden></section>
       </div>

@@ -20,7 +20,7 @@ def catalogue(brand):
             "SELECT * FROM variant WHERE brand = ? ORDER BY label", (brand,))}
 
 
-def consult(answers):
+def _consult(answers):
     if not isinstance(answers, dict) or any(not isinstance(v, str) for v in answers.values()):
         raise ValueError("Submit an object containing selected answer values.")
     previous, facts = [], {}
@@ -73,6 +73,8 @@ def consult(answers):
         if facts["fuel_system"] == "unknown":
             if response := ask("fuel_mark"):
                 return response
+            if facts["fuel_mark"] == "yes":
+                facts["fuel_system"] = "efi"
 
     if response := ask("hazard"):
         return response
@@ -96,11 +98,17 @@ def consult(answers):
         # Ask for the observation that can change the leading recommendation first.
         topics = (["clicks", "lights", "storage"] if facts["symptom"] == "click"
                   else ["lights", "storage"])
+        topics += ["kill_switch", "start_sequence", "terminals", "battery_test"]
     elif derived.get("running_path") == "yes":
         topics = ["fuel"]
         configuration = facts["fuel_system"]
         if configuration in ("efi", "carb"):
             topics.append("efi_lamp" if configuration == "efi" else "cold")
+        topics += ["kill_switch", "start_sequence"]
+        if configuration == "carb":
+            topics.append("fuel_valve")
+            if answers.get("cold") == "yes":
+                topics.append("choke")
     elif derived.get("kick_path") == "yes":
         topics = ["kick_feel"]
     elif derived.get("uncertain_start_path") == "yes":
@@ -118,7 +126,8 @@ def consult(answers):
         points = sum(support.values())
         label, check = DATA["causes"][cause]
         confidence = "Strong" if points >= 5 else "Moderate" if points >= 3 else "Limited"
-        results.append({"label": label, "check": check, "points": points,
+        results.append({"id": cause, "label": label, "check": check, "points": points,
+                        "verification": DATA["checks"][cause],
                         "confidence": confidence, "why": [step for step in trace if step["conclusion"] == cause]})
     message = ("Use these possibilities to decide which checks to discuss with a mechanic."
                if results else "There is too little evidence to rank causes. Share your observations with a mechanic.")
@@ -126,3 +135,35 @@ def consult(answers):
             "message": message,
             "coverage": [observed, len(topics)], "results": results, "trace": trace,
             "sources": DATA["sources"]}
+
+
+def consult(answers):
+    """Replay observations, then describe progress and a rider-reported check outcome."""
+    data = _consult(answers)
+    question_id = data.get("question", {}).get("id")
+    bike_questions = {"brand", "model", "match", "fuel_system", "fuel_mark"}
+    symptom_questions = {"hazard", "starter", "symptom"}
+    stage = (0 if question_id in bike_questions else
+             1 if question_id in symptom_questions else 2 if question_id else 3)
+    data["progress"] = {"stage": stage, "answered": len(data["history"]),
+                        "labels": ["Your bike", "Starting symptoms", "Diagnostic checks", "Assessment"]}
+    data["answers"] = {step["id"]: answers[step["id"]] for step in data["history"]}
+    if not question_id:
+        data["unknowns"] = [step["prompt"] for step in data["history"]
+                            if answers[step["id"]] in UNKNOWN]
+        data["outcome"] = None
+        cause = answers.get("checked_cause")
+        outcome = answers.get("check_outcome")
+        if cause or outcome:
+            if cause not in {item["id"] for item in data["results"]}:
+                raise ValueError("Select a check from the current assessment.")
+            messages = {
+                "resolved": "You reported that normal starting returned after this check. This supports the check’s relevance, but does not certify a component diagnosis.",
+                "persists": "You reported that the problem remains. The cause is still unconfirmed; share the assessment and completed check with a mechanic.",
+                "unknown": "The check has not verified the cause. Keep this assessment as a record of the observations available.",
+            }
+            if outcome not in messages:
+                raise ValueError("Choose a valid check outcome.")
+            data["outcome"] = {"cause": cause, "value": outcome, "message": messages[outcome]}
+            data["answers"].update(checked_cause=cause, check_outcome=outcome)
+    return data
