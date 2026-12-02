@@ -3,11 +3,22 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import argparse
 import json
+import socket
 from advisor import consult
 
 PUBLIC = Path(__file__).with_name("public")
 ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/style.css": ("style.css", "text/css")}
+
+
+class LocalServer(ThreadingHTTPServer):
+    # Windows otherwise permits multiple HTTPServer instances on the same port.
+    allow_reuse_address = False
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -46,7 +57,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", default=8000, type=int)
     args = parser.parse_args()
-    with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+    with LocalServer(("127.0.0.1", args.port), Handler) as server:
         print(f"StartWise at http://127.0.0.1:{args.port}", flush=True)
         try:
             server.serve_forever()
