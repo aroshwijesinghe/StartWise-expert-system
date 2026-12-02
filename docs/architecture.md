@@ -4,7 +4,7 @@ StartWise separates domain knowledge from problem-solving control so rules can b
 
 | Lecture component | StartWise location | Role |
 | --- | --- | --- |
-| User interface | `public/index.html`, `public/app.js`, `public/style.css` | Guided consultation, selectable answers, ranked recommendations, certainty bands, reasoning panel, explanations. |
+| User interface | `public/index.html`, `public/app.js`, `public/style.css` | Guided consultation, selectable answers, ranked recommendations, relative likelihood %, reasoning panel, explanations. |
 | Knowledge base | `knowledge.json` (+ SQLite catalogue via `catalogue.py`) | Questions, IF–THEN production rules, causes, verification checks, sources, certainty policy text. |
 | Inference engine | `engine.py` | Forward chaining over working memory; matches conditions, builds an agenda, fires one rule at a time. |
 | Consultation / working memory | `advisor.py` + `facts` in `engine.infer` | Current answers, unknown values, catalogue-derived equipment, and inferred path facts stay separate from the static KB. |
