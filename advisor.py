@@ -1,7 +1,8 @@
 """Catalogue lookup and guided consultation."""
 import json
 from pathlib import Path
-import sqlite3
+from datetime import datetime
+from catalogue import catalogue as table_catalogue
 from engine import infer
 
 DATA = json.loads(Path(__file__).with_name("knowledge.json").read_text(encoding="utf-8"))
@@ -9,15 +10,15 @@ UNKNOWN = ("unknown", "other", None)
 
 
 def catalogue(brand):
-    # Small deterministic catalogue, recreated per request for isolation.
-    with sqlite3.connect(":memory:") as db:
-        db.row_factory = sqlite3.Row
-        db.execute("""CREATE TABLE variant (
-          id TEXT PRIMARY KEY, brand TEXT, label TEXT, kind TEXT,
-          fuel TEXT, starting TEXT, source TEXT)""")
-        db.executemany("INSERT INTO variant VALUES (?, ?, ?, ?, ?, ?, ?)", DATA["variants"])
-        return {row["id"]: dict(row) for row in db.execute(
-            "SELECT * FROM variant WHERE brand = ? ORDER BY label", (brand,))}
+    models = table_catalogue(brand)
+    # Preserve previously supported exact local listings and saved sessions.
+    for identifier, maker, label, kind, fuel, starting, source in DATA["variants"]:
+        if maker == brand:
+            models[identifier] = dict(id=identifier, brand=maker, label=label, kind=kind,
+                fuel=fuel, fuels=[fuel] if fuel else ["carb", "efi"], starting=starting,
+                reference=DATA["sources"][source], period="Local listed version; year range unverified",
+                year_from=None, year_to=None, verification="Source-linked local specification; year applicability unverified")
+    return models
 
 
 def _consult(answers):
@@ -34,7 +35,7 @@ def _consult(answers):
         if selected is None:
             return {"status": "question", "question": {
                 "id": key, "prompt": prompt, "reason": reason, "options": options},
-                "history": previous, "variant": variant}
+                "history": previous, "variant": variant, "facts": facts.copy()}
         if selected not in choices:
             raise ValueError(f"Invalid selection for {key}.")
         facts[key] = selected
@@ -56,42 +57,65 @@ def _consult(answers):
             return response
         row = models.get(facts["model"])
         if row:
-            variant = {**row, "reference": DATA["sources"][row["source"]]}
+            variant = {**row}
+            current_year = datetime.now().year
+            first = row["year_from"] or 1960
+            last = min(row["year_to"] or current_year, current_year)
+            years = [(str(y), str(y)) for y in range(last, first - 1, -1)]
+            years += [("other", "My manufacturing year is outside this range"), ("unknown", "I don’t know the manufacturing year")]
+            if response := ask("year", "What is the manufacturing year?",
+                               "Use the manufacturing year, not Sri Lankan registration year. Listed period: " + row["period"], years):
+                return response
             if response := ask("match"):
                 return response
             if facts["match"] != "yes":
                 variant = None
 
-    catalogued_fuel = variant and variant["fuel"]
+    catalogued_fuel = variant and variant["fuel"] and facts.get("year") not in UNKNOWN
     if catalogued_fuel:
-        facts["fuel_system"] = catalogued_fuel
+        facts["fuel_system"] = variant["fuel"]
+        facts["fuel_basis"] = "catalogue"
     else:
         if response := ask("fuel_system"):
             return response
-        if facts["fuel_system"] == "electric":
-            return special("This consultation covers petrol motorcycles and scooters. Use the electric bike’s manual or contact its service centre.")
+        facts["fuel_basis"] = "rider" if facts["fuel_system"] != "unknown" else "unknown"
         if facts["fuel_system"] == "unknown":
             if response := ask("fuel_mark"):
                 return response
             if facts["fuel_mark"] == "yes":
                 facts["fuel_system"] = "efi"
+                facts["fuel_basis"] = "observed_label"
 
     if response := ask("hazard"):
         return response
     if facts["hazard"] == "yes":
         return special("Stop starting attempts and seek professional assistance. Mention the leak, smoke, smell, or heat you observed.")
+    if facts["fuel_system"] == "electric":
+        topics = ["ev_symptom", "ev_charge", "ev_warning", "start_sequence"]
+        for key in topics:
+            if response := ask(key):
+                return response
+        return assessment(facts, previous, variant, topics)
+
     starter_prompt, starter_reason, starter_options = DATA["questions"]["starter"]
-    if variant and variant["starting"] == "electric":
+    if variant and facts.get("year") not in UNKNOWN and variant["starting"] == "electric":
         # Let a rider's direct observation override an incorrect variant match.
         starter_reason += " The matched reference lists an electric starter."
     if response := ask("starter", starter_prompt, starter_reason, starter_options):
         return response
     if facts["starter"] == "unknown":
         facts["documented_starter"] = (
-            "electric" if variant and variant["starting"] == "electric" else "unknown"
+            "electric" if variant and facts.get("year") not in UNKNOWN and variant["starting"] == "electric" else "unknown"
         )
     if response := ask("symptom"):
         return response
+    if facts["symptom"] == "wet":
+        if response := ask("wet_symptom", "After the rain or washing, how did the engine respond?",
+                           "Water exposure and engine response are separate observations.",
+                           [choice for choice in DATA["questions"]["symptom"][2] if choice[0] != "wet"]):
+            return response
+        facts["symptom"] = facts["wet_symptom"]
+        facts["wet_exposure"] = "yes"
 
     derived, _, _ = infer(facts, DATA["rules"])
     if derived.get("electrical_path") == "yes":
@@ -114,11 +138,21 @@ def _consult(answers):
     elif derived.get("uncertain_start_path") == "yes":
         topics = ["lights"]
     else:
-        return special("There is too little evidence to rank causes. Tell a mechanic what you observed and how you tried to start the bike.")
+        topics = []
+    if facts.get("wet_exposure") != "yes":
+        topics.append("wet_exposure")
     for key in topics:
         if response := ask(key):
             return response
 
+    if facts.get("wet_exposure") in ("yes", "rain", "wash"):
+        if response := ask("wet_timing"):
+            return response
+        topics.append("wet_timing")
+    return assessment(facts, previous, variant, topics)
+
+
+def assessment(facts, previous, variant, topics):
     derived, evidence, trace = infer(facts, DATA["rules"])
     observed = sum(facts.get(key) not in UNKNOWN for key in topics)
     results = []
@@ -141,13 +175,15 @@ def consult(answers):
     """Replay observations, then describe progress and a rider-reported check outcome."""
     data = _consult(answers)
     question_id = data.get("question", {}).get("id")
-    bike_questions = {"brand", "model", "match", "fuel_system", "fuel_mark"}
-    symptom_questions = {"hazard", "starter", "symptom"}
+    bike_questions = {"brand", "model", "year", "match", "fuel_system", "fuel_mark"}
+    symptom_questions = {"hazard", "starter", "symptom", "wet_symptom", "ev_symptom"}
     stage = (0 if question_id in bike_questions else
              1 if question_id in symptom_questions else 2 if question_id else 3)
     data["progress"] = {"stage": stage, "answered": len(data["history"]),
                         "labels": ["Your bike", "Starting symptoms", "Diagnostic checks", "Assessment"]}
     data["answers"] = {step["id"]: answers[step["id"]] for step in data["history"]}
+    data["profile"] = {"fuel": data.get("facts", {}).get("fuel_system", "unknown"),
+                       "basis": data.get("facts", {}).get("fuel_basis", "unknown")}
     if not question_id:
         data["unknowns"] = [step["prompt"] for step in data["history"]
                             if answers[step["id"]] in UNKNOWN]

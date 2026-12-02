@@ -8,7 +8,8 @@ from advisor import consult
 
 PUBLIC = Path(__file__).with_name("public")
 ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
-          "/style.css": ("style.css", "text/css")}
+          "/style.css": ("style.css", "text/css"),
+          "/catalogue-source.txt": ("../data/bike_details.txt", "text/plain")}
 
 
 class LocalServer(ThreadingHTTPServer):
@@ -27,6 +28,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(body)
 

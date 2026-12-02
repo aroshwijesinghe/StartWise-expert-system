@@ -27,6 +27,14 @@
     "honda_checks": [
       "Honda Global ? Starting checks (general guidance; follow your exact model manual)",
       "https://global.honda/en/motorcycle-aftersales/plusone/202406.html"
+    ],
+    "suzuki_washing": [
+      "Suzuki owner manual ? washing precautions (general reference)",
+      "https://www.suzukimotorcycles.com.au/wp-content/uploads/2021/06/99011-23KA3-01A_GSX-S125M1_GSX-R125M1.pdf#page=197"
+    ],
+    "tvs_ev": [
+      "TVS iQube owner manual ? indicators (model-specific reference)",
+      "https://www.tvsmotor.com/-/media/Feature/Owners/UserManual2026/Electric/TVS-iQube-31-kWh.pdf#page=12"
     ]
   },
   "variants": [
@@ -104,6 +112,10 @@
         [
           "Hero",
           "Hero"
+        ],
+        [
+          "Hero Honda",
+          "Hero Honda (legacy)"
         ],
         [
           "other",
@@ -232,6 +244,10 @@
         [
           "stall",
           "It started and then stopped"
+        ],
+        [
+          "wet",
+          "The problem started after rain or washing the bike"
         ],
         [
           "unknown",
@@ -488,6 +504,104 @@
           "I don?t know / cannot check"
         ]
       ]
+    ],
+    "wet_exposure": [
+      "Was the bike left uncovered in rain or washed before this problem?",
+      "Moisture is only a possible clue; it does not establish a spark-plug fault.",
+      [
+        [
+          "rain",
+          "Left uncovered in rain"
+        ],
+        [
+          "wash",
+          "Washed the bike"
+        ],
+        [
+          "no",
+          "Neither"
+        ],
+        [
+          "unknown",
+          "I don?t know"
+        ]
+      ]
+    ],
+    "wet_timing": [
+      "Did the starting problem first appear immediately after getting wet?",
+      "The timing helps assess whether moisture is relevant. Use observations you already have.",
+      [
+        [
+          "yes",
+          "Yes, it started normally before getting wet"
+        ],
+        [
+          "no",
+          "No, the problem was already present"
+        ],
+        [
+          "unknown",
+          "I don?t know"
+        ]
+      ]
+    ],
+    "ev_symptom": [
+      "What happened when you tried to switch the electric bike on?",
+      "Electric drive does not use a petrol engine, spark plug or starter motor.",
+      [
+        [
+          "off",
+          "Display stayed off"
+        ],
+        [
+          "not_ready",
+          "Display on, but no ready / drive indication"
+        ],
+        [
+          "ready",
+          "Ready indication appeared, but it would not move"
+        ],
+        [
+          "unknown",
+          "I don?t know"
+        ]
+      ]
+    ],
+    "ev_charge": [
+      "What did the traction-battery charge display show?",
+      "Report the displayed charge, not an estimate of battery health.",
+      [
+        [
+          "low",
+          "Low charge warning / empty"
+        ],
+        [
+          "present",
+          "Charge available"
+        ],
+        [
+          "unknown",
+          "I don?t know / no reading"
+        ]
+      ]
+    ],
+    "ev_warning": [
+      "Was a fault or battery warning displayed?",
+      "Use the exact model?s manual to interpret warnings; do not open a battery pack.",
+      [
+        [
+          "yes",
+          "Yes, an abnormal warning was shown"
+        ],
+        [
+          "no",
+          "No warning noticed"
+        ],
+        [
+          "unknown",
+          "I don?t know"
+        ]
+      ]
     ]
   },
   "causes": {
@@ -530,6 +644,18 @@
     "fuel_valve": [
       "Manual fuel valve closed",
       "Check the fuel valve position against the owner?s manual if your bike has one."
+    ],
+    "moisture": [
+      "Possible moisture around ignition or electrical connections",
+      "Switch off and keep the bike in a dry, ventilated place. Have a mechanic inspect the spark-plug cap and electrical connectors if the fault persists."
+    ],
+    "ev_charge": [
+      "Low traction-battery charge",
+      "Follow the exact model?s approved charging procedure only when the bike and charging equipment are safe and dry."
+    ],
+    "ev_electrical": [
+      "Electric-drive power supply or control fault",
+      "Record any displayed warning and ask the authorised service centre to inspect the power supply and drive system."
     ]
   },
   "rules": [
@@ -919,6 +1045,86 @@
       2,
       "The manual cold-start control was not used for a cold start.",
       "honda_checks"
+    ],
+    [
+      "R29",
+      50,
+      {
+        "wet_exposure": [
+          "yes",
+          "rain",
+          "wash"
+        ],
+        "wet_timing": "yes",
+        "fuel_system": [
+          "carb",
+          "efi"
+        ],
+        "symptom": [
+          "crank",
+          "stall"
+        ]
+      },
+      "moisture",
+      "wet_timing",
+      3,
+      "The petrol engine turned or briefly ran, and the problem began after rain or washing. Moisture is a provisional possibility, not a confirmed plug fault.",
+      "suzuki_washing"
+    ],
+    [
+      "R30",
+      90,
+      {
+        "fuel_system": "electric",
+        "ev_symptom": [
+          "off",
+          "not_ready",
+          "ready"
+        ]
+      },
+      "ev_path",
+      null,
+      0,
+      "An electric-drive starting problem was reported.",
+      "tvs_ev"
+    ],
+    [
+      "R31",
+      50,
+      {
+        "ev_path": "yes"
+      },
+      "ev_electrical",
+      "symptom",
+      1,
+      "Electric power or drive controls need checking; these observations cannot isolate a component.",
+      "tvs_ev"
+    ],
+    [
+      "R32",
+      50,
+      {
+        "ev_path": "yes",
+        "ev_charge": "low"
+      },
+      "ev_charge",
+      "charge",
+      3,
+      "The charge display reported low traction-battery charge.",
+      "tvs_ev"
+    ],
+    [
+      "R33",
+      50,
+      {
+        "ev_path": "yes",
+        "ev_warning": "yes"
+      },
+      "ev_electrical",
+      "warning",
+      2,
+      "An abnormal warning was reported; model-specific service diagnostics are needed.",
+      "tvs_ev"
     ]
   ],
   "checks": {
@@ -961,6 +1167,18 @@
     "fuel_valve": [
       "Compare the fitted manual fuel valve position with the model?s manual.",
       "Record whether normal starting returns after the correct procedure; persistent trouble needs further fuel checks."
+    ],
+    "moisture": [
+      "Rain or washing can make moisture-related faults worth checking; other causes remain possible.",
+      "Do not remove a hot plug, perform exposed-spark tests, use a flame or force repeated starts. A technician can inspect and dry affected ignition parts safely. Drying is not a guaranteed repair."
+    ],
+    "ev_charge": [
+      "Check the charge indication and follow your model?s charging instructions.",
+      "If it does not charge or still will not become ready, contact the authorised service centre. Do not open the traction battery."
+    ],
+    "ev_electrical": [
+      "Record the warning and ready-indicator behaviour for the service centre.",
+      "A display symptom cannot distinguish battery, controller, wiring or motor faults. Do not open high-voltage parts or bypass interlocks."
     ]
   }
 }

@@ -1,0 +1,25 @@
+{
+  "Yamaha FZ V2": {
+    "starting": "electric",
+    "verification": "Fuel and starting equipment corroborated · production years approximate",
+    "reference": ["Yamaha Sri Lanka · FZ V2", "https://yamaha.lk/fz-v2/"],
+    "checked_on": "2026-12-02"
+  },
+  "Honda Dio 125": {
+    "starting": "electric",
+    "verification": "Fuel and starting equipment corroborated · production years approximate",
+    "reference": ["Honda Sri Lanka · Dio 125", "https://honda.lk/honda-dio125"],
+    "checked_on": "2026-12-02"
+  },
+  "TVS Raider 125 EFI": {
+    "starting": "electric",
+    "verification": "Fuel and starting equipment corroborated · production years approximate",
+    "reference": ["TVS Sri Lanka · Raider 125 FI", "https://www.tvsmotor.com/en/lk/our-products/tvs-raider"],
+    "checked_on": "2026-12-02"
+  },
+  "TVS Sport 110": {
+    "verification": "EFI corroborated for local listing · production years approximate",
+    "reference": ["TVS Lanka · Sport 110 EFI listing", "https://tvslanka.lk/ourproducts?category=motorcycle"],
+    "checked_on": "2026-12-02"
+  }
+}

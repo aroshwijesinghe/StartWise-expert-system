@@ -6,15 +6,19 @@ const error = document.querySelector("#error");
 let answers = {};
 let revision = 0;
 let currentData;
-const sessionKey = "startwise-consultation-v2";
+const sessionKey = "startwise-consultation-v3";
 const demos = {
   click: {brand:"unknown", fuel_system:"unknown", fuel_mark:"unknown", hazard:"no", starter:"electric",
     symptom:"click", clicks:"rapid", lights:"unknown", storage:"yes"},
-  efi: {brand:"Yamaha", model:"fzv2", match:"yes", hazard:"no", starter:"electric",
+  efi: {brand:"Yamaha", model:"yamaha-fz-v2", year:"2017", match:"yes", hazard:"no", starter:"electric",
     symptom:"crank", fuel:"present", efi_lamp:"yes"},
-  carb: {brand:"Yamaha", model:"ray115", match:"yes", hazard:"no", starter:"electric",
-    symptom:"stall", fuel:"present", cold:"yes"}
+  carb: {brand:"Yamaha", model:"yamaha-ray-zr-113", year:"2018", match:"yes", hazard:"no", starter:"electric",
+    symptom:"stall", fuel:"present", cold:"yes", fuel_valve:"on", choke:"not_used"},
+  kick: {brand:"unknown", fuel_system:"carb", hazard:"no", starter:"kick", symptom:"silent", kick_feel:"stuck"}
 };
+for (const demo of Object.values(demos)) {
+  Object.assign(demo, {kill_switch:"run", start_sequence:"ready", terminals:"unknown", battery_test:"unknown", wet_exposure:"no"});
+}
 
 function add(container, tag, text, className) {
   const element = document.createElement(tag);
@@ -54,18 +58,42 @@ function render(data, focus) {
   heading.tabIndex = -1;
   if (data.variant) {
     const {label, fuel, starting, reference} = data.variant;
-    const card = add(panel, "div", undefined, "reference");
-    add(card, "p", label);
-    const fuelLabel = {efi:"Fuel injection", carb:"Carburettor"}[fuel] ?? "Fuel system unverified";
+    const card = details(panel, "Catalogue · " + label);
+    card.className = "reference";
+    const fuelLabel = {efi:"Fuel injection", carb:"Carburettor", electric:"Battery electric"}[fuel] ?? "Multiple / unknown fuel systems";
     const startLabel = {both:"Electric and kick start", electric:"Electric start"}[starting] ?? "Starting equipment unverified";
-    add(card, "p", [fuelLabel, startLabel].join(" · "));
+    add(card, "p", "Catalogue lists: " + [fuelLabel, startLabel].join(" · "));
+    add(card, "p", data.variant.verification);
+    add(card, "p", data.variant.period);
     const link = add(card, "a", reference[0]);
     link.href = reference[1];
+  }
+  if (data.progress.stage > 0) {
+    const fuel = {efi:"EFI", carb:"Carburettor", electric:"Battery electric", unknown:"Unknown"}[data.profile.fuel];
+    const basis = {catalogue:"matched catalogue entry; model-year applicability is provisional", rider:"rider reported", observed_label:"observed FI / EFI label", unknown:"not established"}[data.profile.basis];
+    add(panel, "p", `Fuel system: ${fuel} · ${basis}`, "profile");
   }
   if (data.question) {
     add(panel, "p", data.question.reason);
     const options = add(panel, "div", undefined, "options");
-    for (const [value, label] of data.question.options) {
+    if (data.question.options.length > 12) {
+      const label = add(options, "label", data.question.id === "year" ? "Manufacturing year" : "Model / version");
+      label.htmlFor = "answer-select";
+      const select = add(options, "select");
+      select.id = "answer-select";
+      const placeholder = add(select, "option", "Choose an answer…");
+      placeholder.value = "";
+      placeholder.disabled = true;
+      placeholder.selected = true;
+      data.question.options.forEach(([value, label]) => { add(select, "option", label).value = value; });
+      const next = button(options, "Continue", () => {
+        if (select.value) update({...answers, [data.question.id]:select.value});
+      });
+      next.disabled = true;
+      select.addEventListener("change", () => { next.disabled = !select.value; });
+      next.dataset.requiresSelection = "true";
+      button(options, "I don’t know", () => update({...answers, [data.question.id]:"unknown"}));
+    } else for (const [value, label] of data.question.options) {
       const option = button(options, label, () => update({...answers, [data.question.id]:value}), "option");
       const arrow = add(option, "span", "›");
       arrow.setAttribute("aria-hidden", "true");
@@ -75,7 +103,7 @@ function render(data, focus) {
       update(Object.fromEntries(data.history.slice(0, -1).map(({id}) => [id, answers[id]]))));
   } else {
     add(panel, "p", data.message);
-    if (data.results.length) add(panel, "p", "These are possible causes, not a confirmed fault. Evidence bands are rule weights, not probabilities.");
+    if (data.results.length) add(panel, "p", "These are possible causes, not a confirmed fault. Limited, Moderate and Strong are advisory evidence bands, not probabilities. All diagnostic weights are provisional until reviewed by a mechanic.");
     if (data.outcome) {
       const outcome = add(panel, "div", undefined, "reference");
       add(outcome, "h3", "Your reported check outcome");
@@ -142,12 +170,19 @@ function render(data, focus) {
 
 function downloadReport() {
   const data = currentData;
-  const lines = ["StartWise starting assessment", "", data.message, "", "OBSERVATIONS"];
+  const lines = ["StartWise starting assessment", "", data.message,
+    "Diagnostic weights are provisional until reviewed by a mechanic; evidence bands are not probabilities.",
+    `Fuel system: ${data.profile.fuel}; basis: ${data.profile.basis}`];
+  if (data.variant) lines.push(data.variant.label, data.variant.verification, data.variant.reference.join(": "));
+  lines.push("", "OBSERVATIONS");
   data.history.forEach(item => lines.push(`${item.prompt} ${item.label}`));
   lines.push("", "POSSIBLE CAUSES — not confirmed diagnoses");
   data.results.forEach(item => {
     lines.push("", `${item.label} (${item.confidence} evidence)`, item.check, ...item.verification);
-    item.why.forEach(step => lines.push(`${step.id}: ${step.why}`));
+    item.why.forEach(step => {
+      lines.push(`${step.id}: ${step.why}`);
+      if (step.source && data.sources[step.source]) lines.push(data.sources[step.source].join(": "));
+    });
   });
   if (data.outcome) lines.push("", "REPORTED CHECK OUTCOME", data.outcome.cause, data.outcome.message);
   const url = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/plain;charset=utf-8"}));
@@ -183,7 +218,9 @@ async function update(next, focus = true) {
   } finally {
     if (request === revision) {
       panel.setAttribute("aria-busy", "false");
-      panel.querySelectorAll("button").forEach(control => control.disabled = false);
+      panel.querySelectorAll("button").forEach(control => {
+        control.disabled = control.dataset.requiresSelection === "true" && !document.querySelector("#answer-select")?.value;
+      });
     }
   }
 }

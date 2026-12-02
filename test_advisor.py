@@ -6,7 +6,9 @@ from engine import infer
 
 class ConsultationTests(unittest.TestCase):
     def setUp(self):
-        self.base = dict(brand="unknown", fuel_system="unknown", fuel_mark="unknown", hazard="no")
+        self.base = dict(brand="unknown", fuel_system="unknown", fuel_mark="unknown", hazard="no",
+                         kill_switch="unknown", start_sequence="unknown", terminals="unknown",
+                         battery_test="unknown", wet_exposure="unknown")
 
     def check(self, **facts):
         return consult({**self.base, **facts})
@@ -15,13 +17,13 @@ class ConsultationTests(unittest.TestCase):
         result = self.check(starter="electric", symptom="click", clicks="rapid",
                             lights="unknown", storage="yes")
         self.assertEqual(result["facts"]["fuel_system"], "unknown")
-        self.assertEqual(result["coverage"], [2, 3])
+        self.assertEqual(result["coverage"], [2, 8])
         self.assertEqual(result["results"][0]["points"], 4)
         self.assertEqual(len(result["results"]), 3)
         self.assertEqual(result["trace"][0]["id"], "R01")
 
     def test_configuration_determines_followup(self):
-        answers = dict(brand="Yamaha", match="yes", hazard="no",
+        answers = dict(brand="Yamaha", year="2017", match="yes", hazard="no",
                        starter="electric", symptom="crank", fuel="present")
         for model, question in [("fzv2", "efi_lamp"), ("ray115", "cold")]:
             with self.subTest(model=model):
@@ -48,13 +50,13 @@ class ConsultationTests(unittest.TestCase):
         self.assertEqual(none["results"], [])
 
     def test_known_electric_variant_when_rider_is_unsure(self):
-        result = consult(dict(brand="Yamaha", model="fzv2", match="yes", hazard="no",
+        result = consult(dict(brand="Yamaha", model="fzv2", year="2017", match="yes", hazard="no",
                               starter="unknown", symptom="click"))
         self.assertEqual(result["question"]["id"], "clicks")
 
     def test_scope_stop_and_input_validation(self):
         self.assertEqual(self.check(hazard="yes")["results"], [])
-        self.assertEqual(self.check(fuel_system="electric")["results"], [])
+        self.assertEqual(self.check(fuel_system="electric")["question"]["id"], "ev_symptom")
         with self.assertRaises(ValueError):
             consult({"brand": "invalid"})
 

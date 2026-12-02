@@ -1,0 +1,335 @@
+Type	Meaning
+Carburetor	Mechanical fuel delivery system
+EFI	Electronic Fuel Injection
+Electric	Battery-powered motor, without a petrol fuel system
+
+Manufacturing years should refer to the model generation's production period, rather than its registration year in Sri Lanka.
+
+The following tables cover popular motorcycles and scooters found in both the new and second-hand Sri Lankan market. 
+srilankamotorcycle.com+2
+
+
+Note: Manufacturing periods are approximate, based mainly on Indian-market generations, with some Japanese and export models included. They are not individually verified production records. Some export versions continued using carburetors after EFI versions were introduced.
+1. Honda
+Japan · Motorcycles and scooters
+Bike model / version	Manufacturing period (approx.)	Fuel system
+Honda Dio 102	2002–2012	Carburetor
+Honda Dio 110 BS3/BS4	2012–2020	Carburetor
+Honda Dio 110 BS6	2020 onwards	EFI
+Honda Dio 125	2023 onwards	EFI
+Honda Activa 110	2009–2020	Carburetor
+Honda Activa 6G	2020 onwards	EFI
+Honda Activa 125	2014–2019	Carburetor
+Honda Activa 125 BS6	2019 onwards	EFI
+Honda Navi	2016–2020*	Carburetor
+Honda Grazia 125	2017–2020	Carburetor
+Honda Grazia 125 BS6	2020–2023	EFI
+Honda CB Shine 125	2006–2020	Carburetor
+Honda Shine 125 BS6	2020 onwards	EFI
+Honda Shine 100	2023 onwards	EFI
+Honda CD 110 Dream	2014–2020	Carburetor
+Honda CD 110 Dream BS6	2020 onwards	EFI
+Honda Dream Yuga	2012–2020	Carburetor
+Honda Dream Neo	2013–2020	Carburetor
+Honda CB Twister	2009–2016	Carburetor
+Honda CB Trigger	2013–2015	Carburetor
+Honda CB Unicorn 150	2004–2020	Carburetor
+Honda Unicorn 160 BS6	2020 onwards	EFI
+Honda CB Hornet 160R	2015–2020	Carburetor
+Honda Hornet 2.0	2020 onwards	EFI
+Honda Hornet 250	1996–2007	Carburetor
+Honda Jade 250	1991–1996	Carburetor
+Honda CD125 Benly	1966–2003	Carburetor
+Honda Super Cub C50 (older)	1966–2007	Carburetor
+Honda Super Cub (PGM-FI)	2007 onwards	EFI
+Honda CBR150R (older)	2002–2010	Carburetor
+Honda CBR150R FI	2010 onwards	EFI
+Honda CBR250R MC41	2011–2020*	EFI
+Honda PCX 125/150/160	2009 onwards	EFI
+Honda X-Blade 160	2018–2020	Carburetor
+Honda X-Blade BS6	2020 onwards	EFI
+Honda SP 125	2019 onwards	EFI
+Honda ADV160	2022 onwards	EFI
+
+2. Yamaha
+Japan · Motorcycles and scooters
+Bike model / version	Manufacturing period (approx.)	Fuel system
+Yamaha FZ16 V1	2008–2015	Carburetor
+Yamaha FZ-S V1	2009–2015	Carburetor
+Yamaha FZ V2	2014–2019*	EFI
+Yamaha FZ-S V2	2014–2019*	EFI
+Yamaha FZ V3	2019 onwards	EFI
+Yamaha FZ-S V3	2019 onwards	EFI
+Yamaha FZ-S V4	2023 onwards	EFI
+Yamaha Fazer V1	2009–2015	Carburetor
+Yamaha Fazer V2	2014–2019	EFI
+Yamaha FZ25	2017–2023*	EFI
+Yamaha Fazer 25	2017–2020	EFI
+Yamaha R15 V1	2008–2011	EFI
+Yamaha R15 V2	2011–2018	EFI
+Yamaha R15 V3	2017–2021*	EFI
+Yamaha R15 V4	2021 onwards	EFI
+Yamaha R15M	2021 onwards	EFI
+Yamaha MT-15 V1	2018–2022	EFI
+Yamaha MT-15 V2	2022 onwards	EFI
+Yamaha Ray 113	2012–2015	Carburetor
+Yamaha Ray Z	2013–2020	Carburetor
+Yamaha Ray ZR 113	2016–2020*	Carburetor
+Yamaha Ray ZR Street Rally 113	2018–2020*	Carburetor
+Yamaha Ray ZR 125 FI	2019 onwards	EFI
+Yamaha Ray ZR 125 Hybrid	2021 onwards	EFI
+Yamaha Alpha	2014–2020	Carburetor
+Yamaha Fascino 113	2015–2019	Carburetor
+Yamaha Fascino 125 FI	2019 onwards	EFI
+Yamaha Saluto 125	2015–2019	Carburetor
+Yamaha Saluto RX	2016–2019	Carburetor
+Yamaha Crux	2001–2016	Carburetor
+Yamaha Gladiator	2006–2010	Carburetor
+Yamaha SZ-R / SZ-RR	2010–2019	Carburetor
+Yamaha YBR125 (older)	2005 onwards*	Carburetor
+Yamaha YBR125 FI	2007 onwards*	EFI
+Yamaha RX100	1985–1996	Carburetor
+Yamaha RX135	1997–2005	Carburetor
+Yamaha NMAX 155	2015 onwards	EFI
+Yamaha Aerox 155	2016 onwards	EFI
+Yamaha XSR155	2019 onwards	EFI
+Yamaha TW200	1987 onwards	Carburetor
+
+The Yamaha FZ, R15, MT-15 and Ray ZR families continue to appear in Sri Lankan motorcycle catalogues. 
+srilankamotorcycle.com+1
+
+3. Bajaj
+India · Commuter and sports motorcycles
+Bike model / version	Manufacturing period (approx.)	Fuel system
+Bajaj CT100	2004–2022*	Carburetor
+Bajaj CT100 ES	2017 onwards*	Carburetor / EFI
+Bajaj CT110	2019 onwards*	Carburetor / EFI
+Bajaj CT125X	2022 onwards*	Carburetor
+Bajaj Boxer 100	1997 onwards*	Carburetor
+Bajaj Boxer 150	2011 onwards*	Carburetor
+Bajaj Platina 100 (older)	2006–2020	Carburetor
+Bajaj Platina 100 (newer)	2020 onwards	Carburetor / EFI
+Bajaj Platina 110	2018 onwards	Carburetor / EFI
+Bajaj Platina 125	2008–2012	Carburetor
+Bajaj Discover 100	2009–2016	Carburetor
+Bajaj Discover 100M	2013–2015	Carburetor
+Bajaj Discover 110	2018–2020	Carburetor
+Bajaj Discover 125	2004 onwards*	Carburetor
+Bajaj Discover 125 ST	2012–2015	Carburetor
+Bajaj Discover 125 M	2014–2015	Carburetor
+Bajaj Discover 135	2007–2009	Carburetor
+Bajaj Discover 150	2010–2016	Carburetor
+Bajaj Discover 150F	2014–2016	Carburetor
+Bajaj Pulsar 135 LS	2009–2018	Carburetor
+Bajaj Pulsar 125 BS4	2019–2020	Carburetor
+Bajaj Pulsar 125 BS6	2020 onwards	EFI / Electronic carburetor*
+Bajaj Pulsar 150 DTS-i	2003–2020*	Carburetor
+Bajaj Pulsar 150 BS6	2020 onwards	EFI
+Bajaj Pulsar 180	2001–2019	Carburetor
+Bajaj Pulsar 180 BS6	2020–2022	EFI
+Bajaj Pulsar 200 DTS-i	2007–2009	Carburetor
+Bajaj Pulsar 220 DTS-Fi	2007–2009	EFI
+Bajaj Pulsar 220F	2009–2020	Carburetor
+Bajaj Pulsar 220F BS6	2020 onwards	EFI
+Bajaj Pulsar NS160 (older)	2017–2020	Carburetor
+Bajaj Pulsar NS160 FI	2020 onwards	EFI
+Bajaj Pulsar NS200 (older)	2012–2020*	Carburetor
+Bajaj Pulsar NS200 FI	2015 onwards*	EFI
+Bajaj Pulsar RS200	2015 onwards	EFI
+Bajaj Pulsar AS150	2015–2017	Carburetor
+Bajaj Pulsar AS200	2015–2017	Carburetor
+Bajaj Pulsar N125	2024 onwards	EFI
+Bajaj Pulsar N150	2023 onwards	EFI
+Bajaj Pulsar N160	2022 onwards	EFI
+Bajaj Pulsar N250	2021 onwards	EFI
+Bajaj Pulsar F250	2021 onwards	EFI
+Bajaj Pulsar NS400Z	2024 onwards	EFI
+Bajaj V12	2016–2019	Carburetor
+Bajaj V15	2016–2019	Carburetor
+Bajaj Avenger 150	2015–2018	Carburetor
+Bajaj Avenger 160 BS6	2020 onwards	EFI
+Bajaj Avenger 220 (older)	2010–2020	Carburetor
+Bajaj Avenger 220 BS6	2020 onwards	EFI
+Bajaj Dominar 250	2020 onwards	EFI
+Bajaj Dominar 400	2016 onwards	EFI
+Bajaj Chetak Electric	2020 onwards	Electric
+
+Bajaj requires particularly careful classification because several export models retain carburetors while their Indian equivalents use EFI.
+4. TVS
+India · Motorcycles, scooters and mopeds
+Bike model / version	Manufacturing period (approx.)	Fuel system
+TVS Metro 100	2006 onwards*	Carburetor
+TVS Metro Plus 110	2014 onwards*	Carburetor
+TVS Star City	2004–2014	Carburetor
+TVS Star City Plus	2014–2020	Carburetor
+TVS Star City Plus BS6	2020 onwards	EFI
+TVS Sport 100	2007–2020	Carburetor
+TVS Sport 110	2020 onwards	EFI
+TVS Victor 110 (older)	2001–2007	Carburetor
+TVS Victor 110 (new generation)	2016–2020	Carburetor
+TVS Phoenix 125	2012–2017	Carburetor
+TVS Stryker 125	2016 onwards*	Carburetor
+TVS Raider 125 Carb	2021 onwards*	Carburetor
+TVS Raider 125 EFI	2021 onwards	EFI
+TVS Apache 150	2005–2007	Carburetor
+TVS Apache RTR 160 2V	2007–2020*	Carburetor
+TVS Apache RTR 160 2V FI	2020 onwards	EFI
+TVS Apache RTR 160 4V Carb	2018–2020*	Carburetor
+TVS Apache RTR 160 4V FI	2018 onwards	EFI
+TVS Apache RTR 180	2009–2020	Carburetor
+TVS Apache RTR 180 BS6	2020 onwards	EFI
+TVS Apache RTR 200 4V Carb	2016–2020*	Carburetor
+TVS Apache RTR 200 4V FI	2016 onwards	EFI
+TVS Apache RR310	2017 onwards	EFI
+TVS Apache RTR 310	2023 onwards	EFI
+TVS NTORQ 125 Carb	2018–2020*	Carburetor
+TVS NTORQ 125 FI	2020 onwards	EFI
+TVS NTORQ Race XP	2021 onwards	EFI
+TVS Jupiter 110 (older)	2013–2020	Carburetor
+TVS Jupiter 110 FI	2020 onwards	EFI
+TVS Jupiter 125	2021 onwards	EFI
+TVS Wego	2009–2020	Carburetor
+TVS Scooty Pep Plus (older)	2005–2020	Carburetor
+TVS Scooty Pep Plus BS6	2020–2023	EFI
+TVS Scooty Zest	2014–2020	Carburetor
+TVS Scooty Zest BS6	2020 onwards	EFI
+TVS XL Super	1980s–2016*	Carburetor
+TVS XL100 (older)	2015–2020	Carburetor
+TVS XL100 BS6	2020 onwards	EFI
+TVS iQube	2020 onwards	Electric
+TVS X	2023 onwards	Electric
+
+TVS Lanka explicitly lists EFI versions of the Raider 125, Apache RTR 160 4V and Sport 110. The iQube is also listed in the local motorcycle market. 
+TVS Lanka+1
+
+5. Suzuki
+Japan · Motorcycles and scooters
+Bike model / version	Manufacturing period (approx.)	Fuel system
+Suzuki GN125	1982 onwards*	Carburetor
+Suzuki GN125H	2000s onwards*	Carburetor
+Suzuki EN125	2002 onwards*	Carburetor
+Suzuki GS125	1982 onwards*	Carburetor
+Suzuki GS150R	2008–2016	Carburetor
+Suzuki Hayate 110	2012–2019	Carburetor
+Suzuki Hayate EP	2016–2019	Carburetor
+Suzuki Slingshot 125	2010–2017	Carburetor
+Suzuki Gixxer 155 Carb	2014–2020*	Carburetor
+Suzuki Gixxer 155 FI	2018 onwards*	EFI
+Suzuki Gixxer SF 155 Carb	2015–2019	Carburetor
+Suzuki Gixxer SF 155 FI	2016 onwards	EFI
+Suzuki Gixxer 250	2019 onwards	EFI
+Suzuki Gixxer SF 250	2019 onwards	EFI
+Suzuki Intruder 150 Carb	2017–2020	Carburetor
+Suzuki Intruder 150 FI	2018–2022	EFI
+Suzuki Access 125 (older)	2007–2020	Carburetor
+Suzuki Access 125 BS6	2020 onwards	EFI
+Suzuki Burgman Street 125	2018–2020	Carburetor
+Suzuki Burgman Street 125 FI	2020 onwards	EFI
+Suzuki Avenis 125	2021 onwards	EFI
+Suzuki Let's 110	2014–2018	Carburetor
+Suzuki Swish 125	2012–2017	Carburetor
+Suzuki Address 110 (older)	1998–2004	Carburetor
+Suzuki Address 110 FI	2015–2022*	EFI
+Suzuki Address 125 FI	2017 onwards*	EFI
+Suzuki Bandit 250	1989–2000	Carburetor
+Suzuki DR-Z400S	2000 onwards*	Carburetor
+Suzuki GSX-R150	2017 onwards	EFI
+Suzuki GSX-S150	2017 onwards	EFI
+Suzuki V-Strom SX 250	2022 onwards	EFI
+
+The GN125, Gixxer, Access and Burgman families are documented in Sri Lankan parts and motorcycle listings. 
+AY MOTORS Kinniya 04+1
+
+6. Hero / Hero Honda
+India · Commuter motorcycles and scooters
+
+You should include Hero Honda as an alias or separate legacy brand because many older motorcycles in Sri Lanka carry Hero Honda branding.
+Bike model / version	Manufacturing period (approx.)	Fuel system
+Hero Honda CD100	1985–2006	Carburetor
+Hero Honda CD Deluxe	2005–2013	Carburetor
+Hero Honda CD Dawn	2003–2013	Carburetor
+Hero Honda Splendor	1994–2011	Carburetor
+Hero Honda Splendor Plus	2003–2011	Carburetor
+Hero Splendor Plus	2011–2020	Carburetor
+Hero Splendor Plus BS6	2020 onwards	EFI
+Hero Splendor iSmart (older)	2014–2019	Carburetor
+Hero Splendor iSmart BS6	2019 onwards*	EFI
+Hero Super Splendor	2005–2020	Carburetor
+Hero Super Splendor BS6	2020 onwards	EFI
+Hero HF Dawn	2013–2020*	Carburetor
+Hero HF Deluxe	2013–2020	Carburetor
+Hero HF Deluxe BS6	2020 onwards	EFI
+Hero HF100	2021 onwards	EFI
+Hero Passion Plus	2003–2010	Carburetor
+Hero Passion Plus (new)	2023 onwards	EFI
+Hero Passion Pro	2008–2020	Carburetor
+Hero Passion Pro BS6	2020 onwards*	EFI
+Hero Passion XPro	2012–2020	Carburetor
+Hero Glamour 125 Carb	2005–2020	Carburetor
+Hero Glamour 125 FI	2006 onwards	EFI
+Hero Hunk 150	2007 onwards*	Carburetor
+Hero Hunk 160R	2020 onwards*	EFI
+Hero CBZ	1999–2006	Carburetor
+Hero CBZ Xtreme	2006–2014	Carburetor
+Hero Xtreme Sports	2015–2019	Carburetor
+Hero Xtreme 160R	2020 onwards	EFI
+Hero Xtreme 125R	2024 onwards	EFI
+Hero Karizma R	2003–2019*	Carburetor
+Hero Karizma ZMR	2009–2019	EFI
+Hero Karizma XMR	2023 onwards	EFI
+Hero Achiever 150	2005–2019	Carburetor
+Hero Pleasure	2005–2020	Carburetor
+Hero Pleasure Plus BS4	2019–2020	Carburetor
+Hero Pleasure Plus BS6	2020 onwards	EFI
+Hero Maestro	2012–2015	Carburetor
+Hero Maestro Edge 110	2015–2020	Carburetor
+Hero Maestro Edge 110 BS6	2020 onwards*	EFI
+Hero Maestro Edge 125 Carb	2019–2020	Carburetor
+Hero Maestro Edge 125 FI	2019 onwards*	EFI
+Hero Duet	2015–2020	Carburetor
+Hero Dash 110	2015 onwards*	Carburetor
+Hero Destini 125	2018–2020	Carburetor
+Hero Destini 125 BS6	2020 onwards	EFI
+Hero XPulse 200 Carb	2019–2020	Carburetor
+Hero XPulse 200 FI	2019 onwards	EFI
+Hero XPulse 200 4V	2021 onwards	EFI
+Hero Vida V1	2022 onwards*	Electric
+Hero Vida V2	2024 onwards	Electric
+
+* Market-dependent manufacturing period or specification. Local availability of some uncommon models, especially electric versions, has not been verified. "Onwards" indicates an open-ended generation period, not confirmation that it is still manufactured today.
+
+
+Diagnosis area	Carburetor	EFI	Electric
+Spark plug	Yes	Yes	No
+Carburetor blockage	Yes	No	No
+Choke problems	If fitted	No	No
+Fuel injector	No	Yes	No
+ECU / ECM	Model-dependent	Yes	Model-dependent
+CDI / TCI ignition	If fitted	Model-dependent	No
+Fuel pump	If fitted	Yes	No
+Oxygen sensor	Usually no	If fitted	No
+Throttle position sensor	If fitted	If fitted	Model-dependent
+Battery problems	Yes	Yes	Yes
+Starter motor	If fitted	If fitted	No
+Battery management system	Usually no	Usually no	Yes
+Motor controller	No	No	Yes
+Traction motor	No	No	Yes
+Charging port	No	No	Yes
+Side stand safety switch	If fitted	If fitted	If fitted
+
+Field	Example value
+id	001
+brand	Honda
+model	Dio
+variant	110 BS4
+manufacture_year_from	2017
+manufacture_year_to	2020
+fuel_system	CARBURETOR
+engine_cc	109
+vehicle_type	SCOOTER
+market	INDIA / SRI_LANKA
+starting_system	ELECTRIC_AND_KICK
+country_of_origin	India
+source_url	Manufacturer specification
+verification_status	VERIFIED / UNVERIFIED
+
