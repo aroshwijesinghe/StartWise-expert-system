@@ -78,8 +78,16 @@ def consult(answers):
         return response
     if facts["hazard"] == "yes":
         return special("Stop starting attempts and seek professional assistance. Mention the leak, smoke, smell, or heat you observed.")
-    if response := ask("starter"):
+    starter_prompt, starter_reason, starter_options = DATA["questions"]["starter"]
+    if variant and variant["starting"] == "electric":
+        # Let a rider's direct observation override an incorrect variant match.
+        starter_reason += " The matched reference lists an electric starter."
+    if response := ask("starter", starter_prompt, starter_reason, starter_options):
         return response
+    if facts["starter"] == "unknown":
+        facts["documented_starter"] = (
+            "electric" if variant and variant["starting"] == "electric" else "unknown"
+        )
     if response := ask("symptom"):
         return response
 
@@ -93,6 +101,10 @@ def consult(answers):
         configuration = facts["fuel_system"]
         if configuration in ("efi", "carb"):
             topics.append("efi_lamp" if configuration == "efi" else "cold")
+    elif derived.get("kick_path") == "yes":
+        topics = ["kick_feel"]
+    elif derived.get("uncertain_start_path") == "yes":
+        topics = ["lights"]
     else:
         return special("There is too little evidence to rank causes. Tell a mechanic what you observed and how you tried to start the bike.")
     for key in topics:
@@ -108,7 +120,9 @@ def consult(answers):
         confidence = "Strong" if points >= 5 else "Moderate" if points >= 3 else "Limited"
         results.append({"label": label, "check": check, "points": points,
                         "confidence": confidence, "why": [step for step in trace if step["conclusion"] == cause]})
+    message = ("Use these possibilities to decide which checks to discuss with a mechanic."
+               if results else "There is too little evidence to rank causes. Share your observations with a mechanic.")
     return {"status": "result", "history": previous, "variant": variant, "facts": derived,
-            "message": "Use these possibilities to decide which checks to discuss with a mechanic.",
+            "message": message,
             "coverage": [observed, len(topics)], "results": results, "trace": trace,
             "sources": DATA["sources"]}

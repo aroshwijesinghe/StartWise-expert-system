@@ -18,6 +18,7 @@ Run `python app.py` using Python 3.10 or later, then open [StartWise](http://127
 1. Start with an unknown brand, unknown fuel system, then choose electric start and clicking. The unknown answers remain visible. Compare the suggested checks and inspect the rule agenda.
 2. Load the Yamaha FZ V2 example. Confirmed EFI makes the EFI indicator question relevant. Use “Why this result?” and the rule trace to inspect evidence.
 3. Load the Ray ZR 115 example to see the carburettor-specific cold-start question. Change the symptom or model match and follow the revised path.
+4. Select kick start and no engine movement to see the lever question. With the starting method unknown, the system uses only observations it can support or reports insufficient evidence.
 
 These flows cover narrow scope, adaptive questions, incomplete information, alternatives, advisory certainty, recommendations, heuristics and explanations. Synthetic demos are for verification. Catalogue specifications cite their exact listed variants. Rules with no source are provisional and need local mechanic review. The linked Honda troubleshooting chapter offers general reference guidance for its documented model and does not certify its use across all bikes.
 

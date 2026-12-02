@@ -342,6 +342,28 @@
           "I’m not sure"
         ]
       ]
+    ],
+    "kick_feel": [
+      "How did the kick-start lever feel during the attempt?",
+      "An unusual lever movement can indicate that the kick-start mechanism needs inspection. Use what you already observed.",
+      [
+        [
+          "stuck",
+          "It felt stuck"
+        ],
+        [
+          "loose",
+          "It moved with unusually little resistance"
+        ],
+        [
+          "usual",
+          "It felt like usual"
+        ],
+        [
+          "unknown",
+          "I did not notice"
+        ]
+      ]
     ]
   },
   "causes": {
@@ -372,6 +394,10 @@
     "ignition": [
       "Ignition or other engine issue",
       "Ask a mechanic to distinguish ignition and fuel-related causes."
+    ],
+    "kick_mechanism": [
+      "Kick-start mechanism or engine turning issue",
+      "Ask a mechanic to inspect the kick-start mechanism and how the engine turns."
     ]
   },
   "rules": [
@@ -560,6 +586,100 @@
       "temperature",
       2,
       "The rider mainly notices the problem when the carburettor bike is cold.",
+      null
+    ],
+    [
+      "R15",
+      90,
+      {
+        "starter": "unknown",
+        "documented_starter": "electric",
+        "symptom": [
+          "silent",
+          "click"
+        ]
+      },
+      "electrical_path",
+      null,
+      0,
+      "The confirmed variant lists electric start and the engine did not turn.",
+      null
+    ],
+    [
+      "R16",
+      90,
+      {
+        "starter": "kick",
+        "symptom": [
+          "silent",
+          "click"
+        ]
+      },
+      "kick_path",
+      null,
+      0,
+      "The rider reported no engine rotation during a kick-start attempt.",
+      null
+    ],
+    [
+      "R17",
+      55,
+      {
+        "kick_path": "yes"
+      },
+      "kick_mechanism",
+      "symptom",
+      1,
+      "The engine did not turn during a kick-start attempt.",
+      null
+    ],
+    [
+      "R18",
+      50,
+      {
+        "kick_path": "yes",
+        "kick_feel": [
+          "stuck",
+          "loose"
+        ]
+      },
+      "kick_mechanism",
+      "lever",
+      2,
+      "The lever felt stuck or moved with unusually little resistance.",
+      null
+    ],
+    [
+      "R19",
+      90,
+      {
+        "starter": "unknown",
+        "symptom": [
+          "silent",
+          "click"
+        ],
+        "documented_starter": "unknown"
+      },
+      "uncertain_start_path",
+      null,
+      0,
+      "The engine did not turn and the starting method is uncertain.",
+      null
+    ],
+    [
+      "R20",
+      50,
+      {
+        "uncertain_start_path": "yes",
+        "lights": [
+          "off",
+          "dim"
+        ]
+      },
+      "battery",
+      "lights",
+      1,
+      "The dashboard light behaviour warrants checking electrical supply. The starting method is still uncertain.",
       null
     ]
   ]
