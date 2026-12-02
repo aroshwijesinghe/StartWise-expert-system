@@ -58,7 +58,8 @@ class CatalogueFlowTests(unittest.TestCase):
         self.assertIn("cold", seen)
         self.assertNotIn("efi_lamp", seen)
         moisture = next(r for r in result["results"] if r["id"] == "moisture")
-        self.assertEqual(moisture["confidence"], "Moderate")
+        self.assertGreaterEqual(moisture["likelihood"], 1)
+        self.assertEqual(sum(item["likelihood"] for item in result["results"]), 100)
         self.assertEqual(moisture["why"][0]["id"], "R29")
         self.assertGreater(len(result["results"]), 1)
         self.assertTrue(all(r["verification"] and r["why"] for r in result["results"]))
@@ -71,15 +72,17 @@ class CatalogueFlowTests(unittest.TestCase):
     def test_electric_never_asks_petrol_questions(self):
         result, seen = complete(dict(brand="TVS", model="tvs-iqube", year="2024", match="yes", hazard="no", ev_symptom="not_ready", ev_charge="low", ev_warning="yes"))
         self.assertFalse(set(seen) & {"fuel", "efi_lamp", "cold", "starter", "wet_exposure"})
-        self.assertEqual(result["results"][0]["confidence"], "Moderate")
+        self.assertEqual(sum(item["likelihood"] for item in result["results"]), 100)
+        self.assertGreaterEqual(result["results"][0]["likelihood"], result["results"][1]["likelihood"])
         self.assertEqual({r["id"] for r in result["results"]}, {"ev_charge", "ev_electrical"})
 
-    def test_outcome_is_reported_and_validated(self):
+    def test_ranked_assumptions_include_relative_likelihood(self):
         result, _ = complete(dict(hazard="no", starter="kick", symptom="silent", kick_feel="stuck"))
-        answers = dict(result["answers"], checked_cause="kick_mechanism", check_outcome="persists")
-        self.assertIn("unconfirmed", consult(answers)["outcome"]["message"])
-        with self.assertRaises(ValueError):
-            consult(dict(answers, checked_cause="battery"))
+        self.assertGreaterEqual(len(result["results"]), 1)
+        self.assertEqual(result["results"][0]["rank"], 1)
+        self.assertTrue(result["results"][0]["leading"])
+        self.assertIn("likelihood", result["results"][0])
+        self.assertEqual(sum(item["likelihood"] for item in result["results"]), 100)
 
     def test_every_catalogue_selection_reaches_result(self):
         for row in table_rows():

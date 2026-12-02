@@ -91,7 +91,7 @@ def _consult(answers):
     if facts["hazard"] == "yes":
         return special("Stop starting attempts and seek professional assistance. Mention the leak, smoke, smell, or heat you observed.")
     if facts["fuel_system"] == "electric":
-        topics = ["ev_symptom", "ev_charge", "ev_warning", "start_sequence"]
+        topics = ["ev_symptom", "ev_charge", "ev_warning"]
         for key in topics:
             if response := ask(key):
                 return response
@@ -122,13 +122,13 @@ def _consult(answers):
         # Ask for the observation that can change the leading recommendation first.
         topics = (["clicks", "lights", "storage"] if facts["symptom"] == "click"
                   else ["lights", "storage"])
-        topics += ["kill_switch", "start_sequence", "terminals", "battery_test"]
+        topics += ["kill_switch", "terminals", "battery_test"]
     elif derived.get("running_path") == "yes":
         topics = ["fuel"]
         configuration = facts["fuel_system"]
         if configuration in ("efi", "carb"):
             topics.append("efi_lamp" if configuration == "efi" else "cold")
-        topics += ["kill_switch", "start_sequence"]
+        topics += ["kill_switch"]
         if configuration == "carb":
             topics.append("fuel_valve")
             if answers.get("cold") == "yes":
@@ -155,24 +155,38 @@ def _consult(answers):
 def assessment(facts, previous, variant, topics):
     derived, evidence, trace = infer(facts, DATA["rules"])
     observed = sum(facts.get(key) not in UNKNOWN for key in topics)
+    ranked = sorted(evidence.items(), key=lambda item: (-sum(item[1].values()), item[0]))
+    total_points = sum(sum(support.values()) for _, support in ranked) or 1
     results = []
-    for cause, support in sorted(evidence.items(), key=lambda item: (-sum(item[1].values()), item[0])):
+    for index, (cause, support) in enumerate(ranked, start=1):
         points = sum(support.values())
         label, check = DATA["causes"][cause]
-        confidence = "Strong" if points >= 5 else "Moderate" if points >= 3 else "Limited"
-        results.append({"id": cause, "label": label, "check": check, "points": points,
-                        "verification": DATA["checks"][cause],
-                        "confidence": confidence, "why": [step for step in trace if step["conclusion"] == cause]})
-    message = ("Use these possibilities to decide which checks to discuss with a mechanic."
+        likelihood = round(100 * points / total_points)
+        results.append({
+            "id": cause, "label": label, "check": check, "points": points,
+            "rank": index, "leading": index == 1,
+            "support": dict(support),
+            "likelihood": likelihood,
+            "verification": DATA["checks"][cause],
+            "why": [step for step in trace if step["conclusion"] == cause],
+        })
+    if results:
+        drift = 100 - sum(item["likelihood"] for item in results)
+        results[0]["likelihood"] = max(0, results[0]["likelihood"] + drift)
+    message = ("These are ranked assumptions from the current answers. Compare the relative likelihood percentages, then verify with a mechanic."
                if results else "There is too little evidence to rank causes. Share your observations with a mechanic.")
     return {"status": "result", "history": previous, "variant": variant, "facts": derived,
             "message": message,
             "coverage": [observed, len(topics)], "results": results, "trace": trace,
+            "certainty_policy": DATA.get("certainty_policy", (
+                "Each percentage is that cause’s share of the total evidence weight among the ranked "
+                "assumptions. Advisory relative likelihood, not a calibrated probability."
+            )),
             "sources": DATA["sources"]}
 
 
 def consult(answers):
-    """Replay observations, then describe progress and a rider-reported check outcome."""
+    """Replay observations and describe consultation progress."""
     data = _consult(answers)
     question_id = data.get("question", {}).get("id")
     bike_questions = {"brand", "model", "year", "match", "fuel_system", "fuel_mark"}
@@ -187,19 +201,4 @@ def consult(answers):
     if not question_id:
         data["unknowns"] = [step["prompt"] for step in data["history"]
                             if answers[step["id"]] in UNKNOWN]
-        data["outcome"] = None
-        cause = answers.get("checked_cause")
-        outcome = answers.get("check_outcome")
-        if cause or outcome:
-            if cause not in {item["id"] for item in data["results"]}:
-                raise ValueError("Select a check from the current assessment.")
-            messages = {
-                "resolved": "You reported that normal starting returned after this check. This supports the check’s relevance, but does not certify a component diagnosis.",
-                "persists": "You reported that the problem remains. The cause is still unconfirmed; share the assessment and completed check with a mechanic.",
-                "unknown": "The check has not verified the cause. Keep this assessment as a record of the observations available.",
-            }
-            if outcome not in messages:
-                raise ValueError("Choose a valid check outcome.")
-            data["outcome"] = {"cause": cause, "value": outcome, "message": messages[outcome]}
-            data["answers"].update(checked_cause=cause, check_outcome=outcome)
     return data

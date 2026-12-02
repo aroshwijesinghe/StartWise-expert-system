@@ -10,7 +10,7 @@ Run `python app.py` using Python 3.10 or later, then open [StartWise](http://127
 - Python loads the versioned knowledge in `knowledge.json`. SQLite imports all 250 rows of the supplied bike table and performs parameterized brand lookups. The reproducible database is generated at data/catalogue.sqlite3; source data and corroboration are tracked in data/. An exact variant and rider confirmation are required before catalogue equipment is used.
 - The consultation controller chooses questions from the inferred diagnostic path and known equipment. Brand, fuel system, method used for this attempt, and symptoms are independent inputs.
 - The forward-chaining engine matches rules against working memory, forms an agenda, then fires the highest priority rule. Rule ID resolves priority ties. Each rule fires once per consultation evaluation. Derived facts can activate further rules.
-- Each cause gets the strongest applicable weight from each evidence group. Scores of 1–2, 3–4, and 5+ give Limited, Moderate, and Strong evidence. These thresholds are provisional advisory weights. Evidence coverage separately counts answered follow-up observations.
+- Each cause gets the strongest applicable weight from each evidence group. Ranked causes are shown as relative likelihood percentages that sum to 100% among the alternatives. These are provisional advisory shares, not calibrated probabilities. Evidence coverage separately counts answered follow-up observations.
 - The browser keeps answers in tab-local session storage. Reloading resumes; Start over clears the active consultation. The server binds to localhost for the demo.
 
 ## Assignment demonstration

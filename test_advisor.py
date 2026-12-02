@@ -7,7 +7,7 @@ from engine import infer
 class ConsultationTests(unittest.TestCase):
     def setUp(self):
         self.base = dict(brand="unknown", fuel_system="unknown", fuel_mark="unknown", hazard="no",
-                         kill_switch="unknown", start_sequence="unknown", terminals="unknown",
+                         kill_switch="unknown", terminals="unknown",
                          battery_test="unknown", wet_exposure="unknown")
 
     def check(self, **facts):
@@ -17,10 +17,12 @@ class ConsultationTests(unittest.TestCase):
         result = self.check(starter="electric", symptom="click", clicks="rapid",
                             lights="unknown", storage="yes")
         self.assertEqual(result["facts"]["fuel_system"], "unknown")
-        self.assertEqual(result["coverage"], [2, 8])
+        self.assertEqual(result["coverage"], [2, 7])
         self.assertEqual(result["results"][0]["points"], 4)
         self.assertEqual(len(result["results"]), 3)
         self.assertEqual(result["trace"][0]["id"], "R01")
+        self.assertEqual(sum(item["likelihood"] for item in result["results"]), 100)
+        self.assertGreaterEqual(result["results"][0]["likelihood"], result["results"][1]["likelihood"])
 
     def test_configuration_determines_followup(self):
         answers = dict(brand="Yamaha", year="2017", match="yes", hazard="no",
@@ -39,14 +41,14 @@ class ConsultationTests(unittest.TestCase):
     def test_kick_start_no_rotation(self):
         self.assertEqual(self.check(starter="kick", symptom="silent")["question"]["id"], "kick_feel")
         result = self.check(starter="kick", symptom="silent", kick_feel="stuck")
-        self.assertEqual(result["results"][0]["confidence"], "Moderate")
+        self.assertEqual(result["results"][0]["likelihood"], 100)
         self.assertEqual([step["id"] for step in result["trace"]], ["R16", "R17", "R18"])
 
     def test_unknown_start_method_does_not_force_a_result(self):
         self.assertEqual(self.check(starter="unknown", symptom="silent")["question"]["id"], "lights")
         weak = self.check(starter="unknown", symptom="silent", lights="dim")
         none = self.check(starter="unknown", symptom="silent", lights="unknown")
-        self.assertEqual(weak["results"][0]["confidence"], "Limited")
+        self.assertEqual(weak["results"][0]["likelihood"], 100)
         self.assertEqual(none["results"], [])
 
     def test_known_electric_variant_when_rider_is_unsure(self):

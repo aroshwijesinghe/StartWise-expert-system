@@ -966,18 +966,6 @@
       "honda_checks"
     ],
     [
-      "R23",
-      50,
-      {
-        "start_sequence": "not_ready"
-      },
-      "controls",
-      "sequence",
-      3,
-      "The model?s starting conditions were not satisfied.",
-      "honda_checks"
-    ],
-    [
       "R24",
       50,
       {

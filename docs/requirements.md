@@ -36,7 +36,7 @@ All diagnostic weights and evidence thresholds are **provisional until reviewed 
 | 2. Adaptive consultation | Brand → version → year → fuel profile → symptom-specific follow-ups; EFI versus carburettor versus electric. |
 | 3. Incomplete information | Unknown bike and unknown answers continue using observable evidence without inventing specifications. |
 | 4. Alternative solutions | Rank multiple causes and provide a separate verification/check plan for each. |
-| 5. Advisory certainty | Limited (1–2), Moderate (3–4), Strong (5+) evidence; provisional weights, not probabilities. |
+| 5. Advisory certainty | Relative likelihood percentages among ranked causes (sum to 100%); provisional shares, not calibrated probabilities. |
 | 6. Recommendations | Practical inspection/check guidance, safety escalation and recorded follow-up outcome. |
 | 7. Heuristic knowledge | Clicking, light behaviour, storage, controls, fuel availability and post-washing timing provide provisional evidence. |
 | 8. Explanations | Why this question, why each result, observed facts, fired rule IDs, priorities, agenda and source links. |

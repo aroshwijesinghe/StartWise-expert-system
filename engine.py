@@ -23,6 +23,7 @@ def infer(observations, rules):
             support[group] = max(weight, support.get(group, 0))
         trace.append({"id": identifier, "priority": priority, "conclusion": conclusion,
                       "why": why, "source": source, "weight": weight,
+                      "heuristic": group is not None and weight > 0,
                       "evidence": {key: facts[key] for key in conditions},
                       "alternatives": [rule[0] for rule in agenda[1:]]})
     return facts, evidence, trace
