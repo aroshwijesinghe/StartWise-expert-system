@@ -65,58 +65,114 @@ The page background asset is [`public/bg.jpg`](public/bg.jpg). There are no sepa
 
 ---
 
-## Getting started
+## How to run
 
-### Requirements
+### Prerequisites
 
-- **Python 3.10 or later** (standard library only for the app)
-- A modern browser (Chrome, Edge, Firefox, Brave, Safari)
+- **Python 3.10 or later.** The server, catalogue, and tests use the standard library only (`http.server`, `sqlite3`, `unittest`). This repository does not pin a patch release and has no `requirements.txt`, `pyproject.toml`, or other app dependency file.
+- **Git**, to clone the repository.
+- A current browser (Chrome, Edge, Firefox, Brave, or Safari).
 
-There is no `requirements.txt`. Third-party packages are not used to run the website.
+No environment variables, API keys, or separate database server are required. Re-recording the demo video is optional and needs Playwright and ffmpeg (below).
 
-### Start the server
+### 1. Clone
 
-From the project root:
+```bash
+git clone https://github.com/aroshwijesinghe/StartWise-expert-system.git
+cd StartWise-expert-system
+```
+
+Those commands are the same in Windows Command Prompt, PowerShell, and Git Bash.
+
+### 2. Install dependencies
+
+Nothing to install for the website or the tests. `app.py`, `advisor.py`, `engine.py`, and `catalogue.py` do not import third-party packages, so there is no virtual environment to create or activate.
+
+### 3. Environment variables
+
+None. There is no `.env` file, and the program does not read environment variables.
+
+### 4. Catalogue database
+
+No manual setup. The first time the server or the tests load the catalogue, `catalogue.py` creates `data/catalogue.sqlite3` from `data/bike_details.txt` and `data/catalogue_sources.json` (250 model/version rows). It rebuilds that file when those sources change. The database is listed in `.gitignore`.
+
+### 5. Start the server
+
+From the repository folder:
 
 ```bash
 python app.py
 ```
 
-Then open **http://127.0.0.1:8000**. The console prints:
+The console prints:
 
 ```text
 StartWise at http://127.0.0.1:8000
 ```
 
-If port 8000 is already in use:
+Open **http://127.0.0.1:8000**. The heading is **Bike won’t start?** The panel shows **Loading consultation…** until the page script loads, then the first question: **What is your motorcycle’s brand?** The process listens on `127.0.0.1` only. Leave the terminal open while you use the site. Press `Ctrl+C` to stop it.
+
+You can start `app.py` from another working directory; paths are taken from the script file. Run the tests from the repository root (next section).
+
+If port 8000 is already in use, the process exits with an address-already-in-use error (`OSError`). Pick another port and open that URL:
 
 ```bash
 python app.py --port 8001
 ```
 
-Open `http://127.0.0.1:8001` instead. Press `Ctrl+C` to stop the server. Only one StartWise instance should bind a given port; on Windows, an address-already-in-use error means another process already holds it.
+Open **http://127.0.0.1:8001**. A second StartWise process cannot share a port. On Windows the server sets `SO_EXCLUSIVEADDRUSE` so two instances cannot bind the same port.
 
-### Tests
+On Linux or macOS, if `python` is not installed, use `python3` in place of `python` (including the test command). Windows command differences are under **Windows** below.
 
-From the project root (no extra packages):
+### 6. Tests
+
+From the repository root:
 
 ```bash
 python -m unittest -v
 ```
 
+`unittest` discovers `test_*.py` in the current directory. The suite covers catalogue import, inference, HTTP consultation, and a complete consultation for each imported catalogue row. Run the command in the repository root; from any other folder it reports that no tests ran.
+
+### Windows
+
+- Clone, `cd`, and `python app.py` are the same in Command Prompt, PowerShell, and Git Bash.
+- If `python` is not recognized, use the Python launcher: `py -3 app.py` and `py -3 -m unittest -v`.
+- There is no virtual environment, so there is no `.venv\Scripts\activate` step.
+- Stop the server with `Ctrl+C`.
+- An address-already-in-use error means some other process already holds that port. Use `--port` as above.
+
 ### Optional: record a new demo video
 
-Recording is not required to use the website. Scripts need **Playwright** and **ffmpeg**.
+Recording is not required to use the website. `scripts/record_demo.py` imports Playwright and runs ffmpeg. It always opens `http://127.0.0.1:8000`, so the server must already be running on port 8000.
 
-1. Start the app: `python app.py`
-2. Install Playwright for Python and its browsers
-3. Run:
+1. Start the app with `python app.py`.
+2. Install Playwright for Python and a browser, and put `ffmpeg` on `PATH`. On Windows, if `ffmpeg` is not on `PATH`, the script also looks for `ffmpeg.exe` under your WinGet packages folder, `C:\ffmpeg`, and `C:\Program Files`.
+3. Record:
 
 ```bash
 python scripts/record_demo.py
 ```
 
-Output lands in `demos/`. Flow mapping helper: `python scripts/map_flows.py`.
+The default `--channel` is `msedge` (installed Microsoft Edge). For Playwright’s bundled Chromium, pass an empty channel:
+
+```bash
+python scripts/record_demo.py --channel ""
+```
+
+Files are written in `demos/` (`startwise-demo-raw.mp4` and `startwise-demo.mp4`). To print the consultation sequences the recorder follows:
+
+```bash
+python scripts/map_flows.py
+```
+
+### Troubleshooting
+
+- **`python` is not recognized or not found.** On Windows use `py -3`. On Linux or macOS use `python3`. The interpreter must be 3.10 or later.
+- **Address already in use.** Stop the program that holds the port, or run `python app.py --port 8001` and open that port in the browser.
+- **The page says it could not continue** and mentions `python app.py` and `http://127.0.0.1:8000`. Questions are loaded with `POST /api/consult`. Open the `http://127.0.0.1:<port>` address the server printed. Opening `public/index.html` as a file does not start the API. If you chose a port other than 8000, use that port in the address bar; the message in the page still names port 8000.
+- **`Ran 0 tests`.** `python -m unittest -v` was not run from the repository root.
+- **Demo recording fails immediately.** Playwright is not installed, `ffmpeg` was not found (`ffmpeg not found. Install Gyan.FFmpeg or add ffmpeg to PATH.`), the server is not on port 8000, or Edge is not installed while `--channel` is still `msedge`.
 
 ---
 
@@ -198,7 +254,7 @@ curl -s -X POST http://127.0.0.1:8000/api/consult \
   -d '{"brand":"unknown"}'
 ```
 
-On Windows `cmd`, use `^` for line continuations and escaped quotes in the JSON body.
+On Windows `cmd`, use `^` for line continuations and escaped quotes in the JSON body. In PowerShell, `curl` is an alias of `Invoke-WebRequest`; use `curl.exe` for this request.
 
 ---
 
