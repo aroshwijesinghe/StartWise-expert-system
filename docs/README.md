@@ -4,13 +4,13 @@ Course and delivery notes for the StartWise motorcycle starting expert system.
 
 ## Quick start
 
-From the repository root:
+From the repository root. Use `python` on Windows, `py -3` if `python` is not recognized, or `python3` when `python` is not installed:
 
 ```bash
 python app.py
 ```
 
-Open **http://127.0.0.1:8000**. Full run instructions, project layout, API, and tests live in the root [README.md](../README.md).
+Open **http://127.0.0.1:8000**. Clone, catalogue, tests, and Windows notes are in the root [README.md](../README.md) under **How to run**.
 
 ## Documents in this folder
 

@@ -24,14 +24,16 @@ Synthetic answer sequences are for verification only; they are not observations 
 
 ## Re-recording (optional)
 
-Recording is **not** required to use the website.
+Recording is **not** required to use the website. The same steps, including Windows command names, are in the root README under **How to run**.
 
-1. Install Playwright for Python and ensure `ffmpeg` is on `PATH`.  
-2. From the repo root, start the app: `python app.py`  
+1. Install Playwright for Python and a browser, and ensure `ffmpeg` is on `PATH`. On Windows, if `ffmpeg` is not on `PATH`, the script also searches the user WinGet packages folder, `C:\ffmpeg`, and `C:\Program Files` for `ffmpeg.exe`.
+2. Start the app on port 8000 (`python app.py`, or `py -3` / `python3` when `python` is not the 3.10+ command). The recorder always opens `http://127.0.0.1:8000`.
 3. Run:
 
 ```bash
 python scripts/record_demo.py
 ```
+
+The default browser channel is installed Microsoft Edge (`--channel msedge`). Pass `--channel ""` to use Playwright’s bundled Chromium.
 
 See `scripts/record_demo.py` for flags and output paths. Use `python scripts/map_flows.py` to print consultation sequences used by the recorder.
